@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const title = 'Impostazioni cookie | Piazza della Repubblica Firenze';
+const description = 'Gestisci cookie necessari, analitici, preferenze e marketing della guida indipendente a Piazza della Repubblica.';
+---
+<BaseLayout title={title} description={description}>
+  <main class="legal-main">
+    <article class="legal-shell">
+      <div class="eyebrow">Controllo delle preferenze</div>
+      <h1>Impostazioni cookie</h1>
+      <p class="update-note">Ultimo aggiornamento: settembre 2026</p>
+      <p>Usiamo soltanto tecnologie strettamente necessarie per il funzionamento e, se lo scegli, strumenti analitici per comprendere in forma aggregata come viene usato il sito. Puoi modificare le preferenze in qualsiasi momento.</p>
+
+      <div class="cookie-panel">
+        <div class="cookie-row">
+          <div><h3>Cookie necessari</h3><p>Servono al funzionamento tecnico, alla sicurezza e alla gestione delle preferenze. Non possono essere disattivati da questo pannello.</p></div>
+          <label><span class="sr-only">Cookie necessari sempre attivi</span><input class="switch" type="checkbox" checked disabled /></label>
+        </div>
+        <div class="cookie-row">
+          <div><h3>Cookie analitici</h3><p>Consentono di attivare Google Analytics 4 per misurare in modo aggregato le visite e comprendere quali contenuti sono più utili.</p></div>
+          <label><span class="sr-only">Attiva Google Analytics</span><input id="analytics-consent" class="switch" type="checkbox" /></label>
+        </div>
+        <div class="cookie-row">
+          <div><h3>Cookie di preferenza</h3><p>Permettono di ricordare impostazioni non essenziali dell’interfaccia. In questa versione il sito usa soltanto la memoria locale necessaria alla scelta di consenso.</p></div>
+          <label><span class="sr-only">Attiva preferenze aggiuntive</span><input id="preferences-consent" class="switch" type="checkbox" /></label>
+        </div>
+        <div class="cookie-row">
+          <div><h3>Cookie di marketing</h3><p>Il sito non utilizza attualmente piattaforme pubblicitarie o personalizzazione degli annunci. L’opzione resta disattivata per impostazione predefinita.</p></div>
+          <label><span class="sr-only">Cookie marketing non utilizzati</span><input id="marketing-consent" class="switch" type="checkbox" disabled /></label>
+        </div>
+      </div>
+
+      <div class="cookie-actions">
+        <button id="save-consent" class="button" style="border:0;background:#6d1d2d;color:white;cursor:pointer" type="button">Salva preferenze</button>
+        <button id="reject-consent" class="button" style="border:1px solid rgba(31,27,24,.2);background:white;color:#1f1b18;cursor:pointer" type="button">Rifiuta i non necessari</button>
+      </div>
+      <p id="consent-status" class="cookie-status" aria-live="polite"></p>
+
+      <h2>Che cosa significa la tua scelta</h2>
+      <p>Se abiliti l’analisi, il sito può caricare lo script di Google Analytics 4. Se la disabiliti, tale script non viene caricato intenzionalmente dal progetto. Le preferenze sono salvate nel tuo browser e possono essere cancellate eliminando i dati del sito.</p>
+
+      <h2>Consenso e modifica</h2>
+      <p>Puoi tornare in questa pagina in qualsiasi momento dal footer e cambiare la scelta. La disattivazione di tecnologie non necessarie non impedisce la lettura dei contenuti principali della guida.</p>
+
+      <p><a href="/privacy/">Leggi l’informativa privacy</a> · <a href="/">Torna alla guida</a></p>
+    </article>
+  </main>
+
+  <script is:inline>
+    (() => {
+      const KEY = 'pdr_cookie_consent_v1';
+      const analytics = document.getElementById('analytics-consent');
+      const preferences = document.getElementById('preferences-consent');
+      const status = document.getElementById('consent-status');
+      const save = document.getElementById('save-consent');
+      const reject = document.getElementById('reject-consent');
+
+      function read() {
+        try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { return null; }
+      }
+      function render() {
+        const current = read();
+        analytics.checked = current?.analytics === true;
+        preferences.checked = current?.preferences === true;
+      }
+      function store(next, message) {
+        localStorage.setItem(KEY, JSON.stringify({
+          necessary: true,
+          analytics: next.analytics === true,
+          preferences: next.preferences === true,
+          marketing: false
+        }));
+        window.dispatchEvent(new CustomEvent('pdr-consent-changed', { detail: read() }));
+        status.textContent = message;
+      }
+      save.addEventListener('click', () => store({ analytics: analytics.checked, preferences: preferences.checked }, 'Preferenze salvate in questo browser.'));
+      reject.addEventListener('click', () => {
+        analytics.checked = false;
+        preferences.checked = false;
+        store({ analytics: false, preferences: false }, 'Cookie non necessari rifiutati.');
+      });
+      render();
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,31 @@
+<script is:inline>
+  (() => {
+    const GA_ID = 'G-HXM22WWPKP';
+    const KEY = 'pdr_cookie_consent_v1';
+
+    function readConsent() {
+      try { return JSON.parse(localStorage.getItem(KEY) || 'null'); }
+      catch { return null; }
+    }
+
+    function loadAnalytics() {
+      if (window.__pdrGaLoaded) return;
+      window.__pdrGaLoaded = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function(){ window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', GA_ID, { anonymize_ip: true });
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+      document.head.appendChild(script);
+    }
+
+    const consent = readConsent();
+    if (consent?.analytics === true) loadAnalytics();
+
+    window.addEventListener('pdr-consent-changed', (event) => {
+      if (event.detail?.analytics === true) loadAnalytics();
+    });
+  })();
+</script>
