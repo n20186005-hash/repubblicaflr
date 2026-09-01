@@ -187,6 +187,24 @@ const graphSchema = {
     </div>
   </section>
 
+  <section id="distinzione" class="section" style="background:#ece3d6">
+    <div class="site-shell">
+      <div class="eyebrow">{content.distinzione.eyebrow}</div>
+      <h2 class="section-title">{content.distinzione.title[0]}<br />{content.distinzione.title[1]}</h2>
+      <p class="section-lead" set:html={content.distinzione.lead} />
+      <div class="story-grid">
+        {content.distinzione.items.map((item) => (
+          <article class="story-card">
+            <span class="story-tag">{item.tag}</span>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))}
+      </div>
+      <p class="service-note" set:html={content.distinzione.note} />
+    </div>
+  </section>
+
   <section id="storie" class="section" style="background:#f0e8dd;padding-top:clamp(3rem,7vw,6.5rem)">
     <div class="site-shell">
       <div class="eyebrow">{content.storie.eyebrow}</div>

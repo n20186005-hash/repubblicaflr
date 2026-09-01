@@ -94,6 +94,29 @@ export const it: LangPack = {
         }
       ]
     },
+    distinzione: {
+      eyebrow: 'Un nome, molte piazze',
+      title: ['Non solo Firenze:', 'un nome condiviso.'],
+      lead: '«Piazza della Repubblica» è un nome diffuso in Italia e nel mondo: celebra la forma repubblicana dello Stato, ma non dice nulla di come una piazza è fatta. Forma, storia e carattere cambiano da città a città. Ecco perché quella di Firenze non va confusa con le altre.',
+      items: [
+        {
+          tag: 'Roma',
+          title: 'La piazza curva delle Terme di Diocleziano',
+          text: 'La piazza romana segue la curva delle Terme di Diocleziano e si apre sul porticato di via Nazionale; è dominata dalla Fontana delle Najadi. Simile nel nome, diversissima nella forma: circolare e monumentale, non rettangolare come quella fiorentina.'
+        },
+        {
+          tag: 'Parigi',
+          title: 'Place de la République',
+          text: 'La piazza parigina celebra la Repubblica francese con il monumento a Marianne e le statue delle città di Francia. È uno spazio politico e commemorativo dell’Ottocento, lontano dall’identità archeologica e commerciale della piazza fiorentina.'
+        },
+        {
+          tag: 'Italia',
+          title: 'Un nome, storie diverse',
+          text: 'Dopo la nascita della Repubblica italiana (1946) molte città hanno dedicato una piazza al nuovo Stato. La frequenza del nome non deve ingannare: coordinate, forma e storia restano uniche per ogni luogo, e conviene sempre verificare di quale «Piazza della Repubblica» si sta parlando.'
+        }
+      ],
+      note: 'La piazza di Firenze si distingue per un’origine unica: occupa il sito del <strong>foro romano</strong> e del <strong>Mercato Vecchio</strong>, e la <strong>Colonna dell’Abbondanza</strong> ne conserva la memoria. Dopo le demolizioni del Risanamento (1885–1895) divenne la piazza «nuova» del centro e, con la nascita della Repubblica italiana, prese il nome oggi condiviso con altre città. Nessun’altra «Piazza della Repubblica» italiana ha alle spalle duemila anni di stratificazioni urbane: è insieme il salotto della città e la memoria del suo centro antico.'
+    },
     photo: {
       eyebrow: 'Segni da osservare',
       title: ['Arco, colonna,', 'giostra e vita urbana.'],
@@ -155,6 +178,14 @@ export const it: LangPack = {
           text: 'Dal piazzale della stazione entra nel centro storico e procedi verso l’area del Duomo; da via Roma si arriva direttamente sul lato nord della piazza. È un tragitto centrale e facilmente integrabile con il resto della visita.'
         },
         {
+          title: 'Dall’aeroporto con la tramvia T2',
+          text: 'L’aeroporto Amerigo Vespucci (FLR) dista circa 8 km dal centro. La tramvia T2 collega il terminal alla Stazione S.M.N. in circa 20 minuti; da lì la piazza si raggiunge a piedi in circa 10 minuti lungo l’asse pedonale di via Roma. Orari e frequenze sul sito ufficiale della <a href="https://www.gestramvia.it/" target="_blank" rel="noopener noreferrer">tramvia di Firenze ↗</a>.'
+        },
+        {
+          title: 'In taxi dall’aeroporto o dalla stazione',
+          text: 'I taxi autorizzati dal Comune di Firenze sono disponibili ai posteggi dell’aeroporto e della stazione. Per il trasferimento aeroporto–centro storico vale una tariffa fissa ufficiale; il percorso dura circa 20 minuti. Verifica sempre tariffe e posteggi autorizzati sulle fonti ufficiali, ad esempio sul <a href="https://www.aeroporto.firenze.it/" target="_blank" rel="noopener noreferrer">sito dell’aeroporto di Firenze ↗</a>.'
+        },
+        {
           title: 'Autobus urbano',
           text: 'La linea urbana C2 serve una fermata denominata “Piazza della Repubblica”. Percorsi e fermate possono variare: controlla prima di partire il sito ufficiale di <a href="https://www.at-bus.it/it/linee-e-orari/firenze-urbano/c2" target="_blank" rel="noopener noreferrer">Autolinee Toscane ↗</a>.'
         },
@@ -165,6 +196,10 @@ export const it: LangPack = {
         {
           title: 'In auto: attenzione alla ZTL',
           text: 'La piazza è nel centro storico e l’accesso veicolare è regolato. Non impostare il navigatore direttamente sulla piazza senza verificare prima le regole ZTL del <a href="https://www.feelflorence.it/it/dalla-redazione/come-muoversi-auto-firenze-la-ztl" target="_blank" rel="noopener noreferrer">portale ufficiale FeelFlorence ↗</a>.'
+        },
+        {
+          title: 'Dall’aeroporto di Pisa (PSA)',
+          text: 'Chi arriva all’aeroporto Galileo Galilei di Pisa (circa 80 km) raggiunge Firenze S.M.N. con il PisaMover e il treno regionale in circa un’ora e mezza; da lì si prosegue a piedi o in autobus. Percorsi e orari sul <a href="https://www.pisa-airport.com/" target="_blank" rel="noopener noreferrer">sito ufficiale dell’aeroporto di Pisa ↗</a>.'
         }
       ]
     },
@@ -346,7 +381,7 @@ export const it: LangPack = {
     }
   },
   ui: {
-    nav: { storia: 'Storia', visita: 'Visita', arrivare: 'Come arrivare', dintorni: 'Dintorni', faq: 'FAQ', servizi: 'Servizi' },
+    nav: { storia: 'Storia', distinzione: 'Le altre piazze', visita: 'Visita', arrivare: 'Come arrivare', dintorni: 'Dintorni', faq: 'FAQ', servizi: 'Servizi' },
     menuButton: 'Info visita',
     langSwitchLabel: 'Cambia lingua',
     brandTagline: 'Firenze · guida indipendente',

@@ -14,6 +14,7 @@ const pack = lang === 'it' ? it : en;
 const nav = pack.ui.nav;
 const anchors = {
   storia: '#storia',
+  distinzione: '#distinzione',
   visita: '#visita',
   arrivare: '#come-arrivare',
   dintorni: '#dintorni',
@@ -28,6 +29,7 @@ const anchors = {
     </a>
     <nav class="nav" aria-label="Navigazione principale">
       <a href={`${langPath(lang, '/')}${anchors.storia}`}>{nav.storia}</a>
+      <a href={`${langPath(lang, '/')}${anchors.distinzione}`}>{nav.distinzione}</a>
       <a href={`${langPath(lang, '/')}${anchors.visita}`}>{nav.visita}</a>
       <a href={`${langPath(lang, '/')}${anchors.arrivare}`}>{nav.arrivare}</a>
       <a href={`${langPath(lang, '/')}${anchors.dintorni}`}>{nav.dintorni}</a>

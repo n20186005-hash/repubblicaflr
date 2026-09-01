@@ -102,6 +102,13 @@ export interface PageContent {
     lead: string;
     items: MiniItem[];
   };
+  distinzione: {
+    eyebrow: string;
+    title: string[];
+    lead: string;
+    items: MiniItem[];
+    note: string;
+  };
   photo: {
     eyebrow: string;
     title: string[];
@@ -156,7 +163,7 @@ export interface PageContent {
 }
 
 export interface UiChrome {
-  nav: { storia: string; visita: string; arrivare: string; dintorni: string; faq: string; servizi: string };
+  nav: { storia: string; distinzione: string; visita: string; arrivare: string; dintorni: string; faq: string; servizi: string };
   menuButton: string;
   langSwitchLabel: string;
   brandTagline: string;

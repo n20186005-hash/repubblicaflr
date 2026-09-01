@@ -94,6 +94,29 @@ export const en: LangPack = {
         }
       ]
     },
+    distinzione: {
+      eyebrow: 'One name, many squares',
+      title: ['Not only Florence:', 'a shared name.'],
+      lead: '"Piazza della Repubblica" is a common name in Italy and beyond: it celebrates the republican form of the state, but says nothing about what a square actually looks like. Shape, history and character change from city to city. Here is why the one in Florence should not be confused with the others.',
+      items: [
+        {
+          tag: 'Rome',
+          title: 'The curved square of the Baths of Diocletian',
+          text: 'The Roman square follows the curve of the Baths of Diocletian and opens onto the portico of via Nazionale; it is dominated by the Fontana delle Najadi. Similar in name, very different in form: circular and monumental, not rectangular like the Florentine one.'
+        },
+        {
+          tag: 'Paris',
+          title: 'Place de la République',
+          text: 'The Parisian square celebrates the French Republic with the monument to Marianne and the statues of the cities of France. It is a political and commemorative 19th-century space, far from the archaeological and market identity of the Florentine square.'
+        },
+        {
+          tag: 'Italy',
+          title: 'One name, many stories',
+          text: 'After the birth of the Italian Republic (1946) many cities dedicated a square to the new state. The frequency of the name can mislead: coordinates, shape and history remain unique to each place, so always check which "Piazza della Repubblica" is being referred to.'
+        }
+      ],
+      note: 'The Florence square stands out for a unique origin: it occupies the site of the <strong>Roman forum</strong> and the <strong>Old Market</strong>, and the <strong>Colonna dell’Abbondanza</strong> keeps their memory alive. After the demolitions of the Risanamento (1885–1895) it became the "new" square of the centre and, with the birth of the Italian Republic, took the name now shared with other cities. No other Italian "Piazza della Repubblica" carries two thousand years of urban stratification behind it: it is both the city’s living room and the memory of its ancient core.'
+    },
     photo: {
       eyebrow: 'Signs to observe',
       title: ['Arch, column,', 'carousel and urban life.'],
@@ -155,6 +178,14 @@ export const en: LangPack = {
           text: 'From the station forecourt enter the historic centre and head towards the Duomo area; via Roma leads directly onto the north side of the square. It is a central walk, easy to combine with the rest of your visit.'
         },
         {
+          title: 'From the airport by tram line T2',
+          text: 'Florence airport Amerigo Vespucci (FLR) is about 8 km from the centre. Tram line T2 connects the terminal to Florence S.M.N. station in about 20 minutes; from there the square is a 10-minute walk along the pedestrian axis of via Roma. Timetables and frequencies are on the official <a href="https://www.gestramvia.it/" target="_blank" rel="noopener noreferrer">Florence tram website ↗</a>.'
+        },
+        {
+          title: 'By taxi from the airport or the station',
+          text: 'Taxis licensed by the City of Florence are available at the airport and station ranks. A fixed official fare applies to the airport–city centre transfer; the journey takes about 20 minutes. Always check fares and authorised ranks on official sources, for example the <a href="https://www.aeroporto.firenze.it/" target="_blank" rel="noopener noreferrer">Florence airport website ↗</a>.'
+        },
+        {
           title: 'City bus',
           text: 'Urban line C2 serves a stop named “Piazza della Repubblica”. Routes and stops can change: check before you leave the official <a href="https://www.at-bus.it/it/linee-e-orari/firenze-urbano/c2" target="_blank" rel="noopener noreferrer">Autolinee Toscane ↗</a> website.'
         },
@@ -165,6 +196,10 @@ export const en: LangPack = {
         {
           title: 'By car: mind the ZTL',
           text: 'The square is in the historic centre and vehicle access is regulated. Do not set the navigator straight to the square without first checking the ZTL rules on the official <a href="https://www.feelflorence.it/it/dalla-redazione/come-muoversi-auto-firenze-la-ztl" target="_blank" rel="noopener noreferrer">FeelFlorence portal ↗</a>.'
+        },
+        {
+          title: 'From Pisa airport (PSA)',
+          text: 'Arriving at Galileo Galilei airport in Pisa (about 80 km away), reach Florence S.M.N. by PisaMover and regional train in about an hour and a half; then continue on foot or by bus. Routes and timetables are on the official <a href="https://www.pisa-airport.com/" target="_blank" rel="noopener noreferrer">Pisa airport website ↗</a>.'
         }
       ]
     },
@@ -346,7 +381,7 @@ export const en: LangPack = {
     }
   },
   ui: {
-    nav: { storia: 'History', visita: 'Visit', arrivare: 'Getting there', dintorni: 'Nearby', faq: 'FAQ', servizi: 'Services' },
+    nav: { storia: 'History', distinzione: 'Other squares', visita: 'Visit', arrivare: 'Getting there', dintorni: 'Nearby', faq: 'FAQ', servizi: 'Services' },
     menuButton: 'Visit info',
     langSwitchLabel: 'Change language',
     brandTagline: 'Florence · independent guide',

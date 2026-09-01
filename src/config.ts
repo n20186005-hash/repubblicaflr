@@ -47,7 +47,9 @@ export const siteConfig = {
       href: 'https://www.visittuscany.com/it/attrazioni/piazza-della-repubblica-a-firenze/'
     },
     { label: 'Italia.it / ENIT', href: 'https://www.italia.it/' },
-    { label: 'Autolinee Toscane · C2', href: 'https://www.at-bus.it/it/linee-e-orari/firenze-urbano/c2' }
+    { label: 'Autolinee Toscane · C2', href: 'https://www.at-bus.it/it/linee-e-orari/firenze-urbano/c2' },
+    { label: 'Tramvia di Firenze (GEST)', href: 'https://www.gestramvia.it/' },
+    { label: 'Aeroporto di Firenze · Amerigo Vespucci (FLR)', href: 'https://www.aeroporto.firenze.it/' }
   ],
 
   // Landmark principali raggiungibili a piedi (cluster semantico)
