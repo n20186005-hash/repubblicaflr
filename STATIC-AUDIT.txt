@@ -1,0 +1,27 @@
+STATIC AUDIT — Piazza della Repubblica Firenze
+
+PASS — Versioni dirette esatte — @astrojs/sitemap=3.7.3, @tailwindcss/vite=4.3.3, astro=7.2.9, tailwindcss=4.3.3, @astrojs/check=0.9.10, typescript=6.0.3, wrangler=4.127.1
+PASS — packageManager pnpm fissato — pnpm@11.24.0
+PASS — Node engines/.node-version coerenti — 24.20.0
+PASS — Progetto single-package senza workspace
+PASS — Sitemap condizionale a site
+PASS — Site configurato in un solo punto
+PASS — XML valido: public/icons/favicon.svg
+PASS — XML valido: public/icons/logo.svg
+PASS — Icona locale: public/icons/favicon-16.png
+PASS — Icona locale: public/icons/favicon-32.png
+PASS — Icona locale: public/icons/apple-touch-icon.png
+PASS — Pagine richieste presenti
+PASS — Schema TouristAttraction
+PASS — Schema FAQPage
+PASS — Mappa lingua italiana
+PASS — GA4 richiesto presente
+PASS — GA4 subordinato al consenso
+PASS — Nessun residuo Baguio/locale cinese
+PASS — Sorgenti web senza stringhe vietate
+PASS — Nessun sitemap manuale o lastmod
+FAIL — Quattro JPG reali locali presenti — public/images/piazza-repubblica-hero.jpg, public/images/piazza-repubblica-arch.jpg, public/images/piazza-repubblica-carousel.jpg, public/images/piazza-repubblica-evening.jpg
+FAIL — pnpm-lock.yaml completo presente — assente
+
+RISULTATO: 20 PASS / 2 FAIL
+I FAIL sono requisiti di consegna bloccati dall’assenza di rete del container; non sono mascherati come successi.
