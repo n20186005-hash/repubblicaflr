@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Guide from '../../components/Guide.astro';
+import { en } from '../../i18n/en';
+---
+<BaseLayout lang="en" title={en.content.metaTitle} description={en.content.metaDescription}>
+  <Guide lang="en" content={en.content} ui={en.ui} />
+</BaseLayout>

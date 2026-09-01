@@ -27,6 +27,14 @@ Le fotografie della guida sono opere reali che documentano Piazza della Repubbli
 
 ## `piazza-repubblica-hero.jpg`
 
-Per evitare duplicazioni di licenze, la versione finale può utilizzare una copia opportunamente ritagliata della fotografia di Chabe01 come hero, mantenendo l'attribuzione CC BY-SA 4.0 e indicando che il file è stato ritagliato/ridimensionato. In alternativa si può usare un quarto scatto reale con licenza compatibile, documentandolo qui.
+- Opera: **Carrousel Piazza Repubblica - Florence (IT52) - 2022-08-31 - 1.jpg**
+- Autore: **Chabe01**
+- Licenza: **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)**
+- Scheda sorgente: `https://commons.wikimedia.org/wiki/File:Carrousel_Piazza_Repubblica_-_Florence_(IT52)_-_2022-08-31_-_1.jpg`
+- Nota: copia ritagliata/ridimensionata della fotografia di Chabe01 (2000×1300, `fit=cover`), come previsto per la versione finale.
 
 Tutti i diritti restano ai rispettivi autori. Il progetto non implica approvazione o affiliazione da parte dei fotografi.
+
+## Note sul download
+
+Le copie JPG locali in `public/images/` sono state scaricate nel 2026-09-01 via proxy `images.weserv.nl` partendo dagli URL originali di Wikimedia Commons (upload.wikimedia.org non era raggiungibile direttamente dall'ambiente di sviluppo). Le immagini restano di proprietà degli autori e sono usate secondo le licenze sopra indicate.

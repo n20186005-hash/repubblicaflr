@@ -3,20 +3,37 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Analytics from '../components/Analytics.astro';
+import { siteConfig } from '../config';
+import { alternates, logicalPath, type Lang } from '../i18n/ui';
 
 interface Props {
   title: string;
   description: string;
+  lang?: Lang;
   image?: string;
   noindex?: boolean;
 }
 
-const { title, description, image = '/images/piazza-repubblica-hero.jpg', noindex = false } = Astro.props;
-const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+const {
+  title,
+  description,
+  lang = 'it',
+  image = siteConfig.heroImage,
+  noindex = false
+} = Astro.props;
+
+// Path "logico" della pagina (senza prefisso /en), usato per canonical e hreflang.
+const path = logicalPath(lang, Astro.url.pathname);
+const canonical = Astro.site ? new URL(path, Astro.site) : undefined;
 const absoluteImage = Astro.site ? new URL(image, Astro.site).href : image;
+const alternate = alternates(path);
+const siteUrl = Astro.site ? Astro.site.href : siteConfig.baseUrl;
+const ogLocale = lang === 'it' ? 'it_IT' : 'en_US';
+const htmlLang = lang === 'it' ? 'it' : 'en';
 ---
+
 <!doctype html>
-<html lang="it">
+<html lang={htmlLang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
@@ -25,25 +42,38 @@ const absoluteImage = Astro.site ? new URL(image, Astro.site).href : image;
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex,follow" />}
     {canonical && <link rel="canonical" href={canonical.href} />}
+    <link rel="alternate" hreflang="it" href={new URL(alternate.it, Astro.site ?? siteConfig.baseUrl).href} />
+    <link rel="alternate" hreflang="en" href={new URL(alternate.en, Astro.site ?? siteConfig.baseUrl).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(alternate['x-default'], Astro.site ?? siteConfig.baseUrl).href} />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="it_IT" />
-    <meta property="og:site_name" content="Piazza della Repubblica · Firenze" />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:site_name" content={`${siteConfig.name} · ${siteConfig.city}`} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical ? canonical.href : siteUrl} />
     <meta property="og:image" content={absoluteImage} />
-    {canonical && <meta property="og:url" content={canonical.href} />}
+    <meta property="og:image:alt" content={`${siteConfig.name} in ${siteConfig.city}`} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#6d1d2d" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
     <Analytics />
     <slot name="head" />
+    <script is:inline>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/sw.js').catch(function () {});
+        });
+      }
+    </script>
   </head>
   <body>
-    <Header />
+    <Header lang={lang} />
     <slot />
-    <Footer />
+    <Footer lang={lang} />
   </body>
 </html>

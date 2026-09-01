@@ -1,0 +1,358 @@
+---
+import { siteConfig } from '../config';
+import { type Lang, type PageContent, type UiChrome } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  content: PageContent;
+  ui: UiChrome;
+}
+
+const { lang, content, ui } = Astro.props;
+
+const siteUrl = Astro.site ? Astro.site.href : siteConfig.baseUrl;
+const pageUrl = new URL(Astro.url.pathname, Astro.site ?? siteConfig.baseUrl);
+const dateModified = '2026-09-01';
+const inLanguage = lang === 'it' ? 'it-IT' : 'en-US';
+
+const descriptionForSchema =
+  lang === 'it'
+    ? 'Piazza storica nel centro di Firenze, sul sito dell’antico foro romano e del Mercato Vecchio, trasformata nell’assetto attuale durante il Risanamento ottocentesco.'
+    : 'Historic square in the centre of Florence, on the site of the ancient Roman forum and the Old Market, reshaped into its current layout during the 19th-century Risanamento.';
+
+const attractionSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['TouristAttraction', 'Place'],
+  '@id': `${siteUrl}#attraction`,
+  name: siteConfig.name,
+  alternateName: [...siteConfig.alternateNames, `${siteConfig.city} ${siteConfig.name}`],
+  description: descriptionForSchema,
+  url: siteUrl,
+  image: [siteConfig.heroImage, ...siteConfig.galleryImages].map((src) => new URL(src, siteUrl).href),
+  isAccessibleForFree: true,
+  publicAccess: true,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: siteConfig.streetAddress,
+    addressLocality: siteConfig.city,
+    addressRegion: siteConfig.province,
+    postalCode: siteConfig.postalCode,
+    addressCountry: siteConfig.countryCode
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: siteConfig.latitude,
+    longitude: siteConfig.longitude
+  },
+  hasMap: siteConfig.mapsUrl,
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: '00:00',
+      closes: '23:59'
+    }
+  ],
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: siteConfig.rating,
+    reviewCount: siteConfig.reviewCount,
+    bestRating: '5',
+    worstRating: '1'
+  },
+  sameAs: [siteConfig.mapsUrl, ...siteConfig.officialSources.map((s) => s.href)]
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: content.faq.items.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a }
+  }))
+};
+
+const graphSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${siteUrl}#organization`,
+      name: `Piazza della Repubblica Firenze — ${lang === 'it' ? 'guida indipendente' : 'independent guide'}`,
+      url: siteUrl,
+      logo: new URL('/icons/logo.svg', siteUrl).href,
+      sameAs: [siteConfig.mapsUrl]
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}#website`,
+      url: siteUrl,
+      name: `Piazza della Repubblica Firenze — ${lang === 'it' ? 'guida indipendente' : 'independent guide'}`,
+      inLanguage,
+      publisher: { '@id': `${siteUrl}#organization` }
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl.href}#webpage`,
+      url: pageUrl.href,
+      name: content.metaTitle,
+      description: content.metaDescription,
+      inLanguage,
+      dateModified,
+      isPartOf: { '@id': `${siteUrl}#website` },
+      primaryImageOfPage: new URL(siteConfig.heroImage, siteUrl).href,
+      breadcrumb: { '@id': `${pageUrl.href}#breadcrumb` }
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl.href}#breadcrumb`,
+      itemListElement: content.breadcrumb.items.map((name, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name,
+        ...(i === 0 ? { item: `${siteUrl}#attraction` } : {})
+      }))
+    }
+  ]
+};
+---
+
+<Fragment slot="head">
+  <script type="application/ld+json" set:html={JSON.stringify(attractionSchema)}></script>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
+  <script type="application/ld+json" set:html={JSON.stringify(graphSchema)}></script>
+</Fragment>
+
+<main>
+  <section class="hero" aria-labelledby="titolo-piazza">
+    <img
+      class="hero-photo"
+      src={siteConfig.heroImage}
+      alt={`${siteConfig.name} - Main view in ${siteConfig.city}, ${siteConfig.country}`}
+      width="2000"
+      height="1333"
+    />
+    <div class="site-shell hero-content">
+      <div class="eyebrow">{content.hero.eyebrow}</div>
+      <h1 id="titolo-piazza">
+        {content.hero.titleLine1}<br />{content.hero.titleLine2}{' '}
+        <span class="h1-city">{content.hero.cityTag}</span>
+      </h1>
+      <p set:html={content.hero.lead} />
+      <div class="hero-actions">
+        <a class="button button-primary" href={siteConfig.mapsUrl} target="_blank" rel="noopener noreferrer">{content.hero.ctaMap}</a>
+        <a class="button button-ghost" href="#come-arrivare">{content.hero.ctaDirections}</a>
+      </div>
+    </div>
+    <div class="hero-caption">{content.hero.caption}</div>
+  </section>
+
+  <div class="fact-strip">
+    <div class="site-shell fact-grid">
+      {content.facts.map((fact) => (
+        <div class="fact">
+          <span class="label">{fact.label}</span>
+          <strong>{fact.value}</strong>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <section id="storia" class="section">
+    <div class="site-shell intro-grid">
+      <div class="intro-aside">
+        <nav class="breadcrumb" aria-label={content.breadcrumb.label}>
+          {content.breadcrumb.items.map((item, i) => (
+            <span>{item}{i < content.breadcrumb.items.length - 1 && <span aria-hidden="true">→</span>}</span>
+          ))}
+        </nav>
+        <div class="eyebrow">{content.intro.eyebrow}</div>
+        <h2 class="section-title">{content.intro.title[0]}<br />{content.intro.title[1]}</h2>
+        <p class="entity-statement" set:html={content.intro.entity} />
+        <p class="section-lead" set:html={content.intro.lead} />
+        <p class="quote">{content.intro.quote}</p>
+      </div>
+      <div class="timeline">
+        {content.intro.timeline.map((item) => (
+          <article class="timeline-item">
+            <div class="timeline-year">{item.year}</div>
+            <div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="storie" class="section" style="background:#f0e8dd;padding-top:clamp(3rem,7vw,6.5rem)">
+    <div class="site-shell">
+      <div class="eyebrow">{content.storie.eyebrow}</div>
+      <h2 class="section-title">{content.storie.title[0]}<br />{content.storie.title[1]}</h2>
+      <p class="section-lead">{content.storie.lead}</p>
+      <div class="story-grid">
+        {content.storie.items.map((item) => (
+          <article class="story-card">
+            <span class="story-tag">{item.tag}</span>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="site-shell">
+      <div class="eyebrow">{content.photo.eyebrow}</div>
+      <h2 class="section-title">{content.photo.title[0]}<br />{content.photo.title[1]}</h2>
+      <div class="photo-grid" aria-label={content.photo.ariaLabel}>
+        {content.photo.photos.map((photo) => (
+          <figure class="photo-card">
+            <img src={photo.src} alt={photo.alt} loading="lazy" />
+            <figcaption class="photo-label">{photo.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="visita" class="section">
+    <div class="site-shell">
+      <div class="eyebrow">{content.visita.eyebrow}</div>
+      <h2 class="section-title">{content.visita.title[0]}<br />{content.visita.title[1]}</h2>
+      <div class="split">
+        {content.visita.cards.map((card) => (
+          <article class="info-card">
+            <div class="icon-badge">{card.badge}</div>
+            <h3>{card.title}</h3>
+            <p>{card.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="come-arrivare" class="section" style="background:#ece3d6">
+    <div class="site-shell">
+      <div class="eyebrow">{content.arrivare.eyebrow}</div>
+      <h2 class="section-title">{content.arrivare.title[0]}<br />{content.arrivare.title[1]}</h2>
+      <p class="section-lead">{content.arrivare.lead}</p>
+      <div class="transport-grid">
+        <div class="steps">
+          {content.arrivare.steps.map((step) => (
+            <article class="step">
+              <div>
+                <h3>{step.title}</h3>
+                <p set:html={step.text} />
+              </div>
+            </article>
+          ))}
+        </div>
+        <div class="map-frame">
+          <iframe
+            src={siteConfig.mapsEmbedSrc(lang)}
+            title={ui.mapTitle}
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="servizi" class="section" style="background:#f0e8dd">
+    <div class="site-shell">
+      <div class="eyebrow">{content.servizi.eyebrow}</div>
+      <h2 class="section-title">{content.servizi.title[0]}<br />{content.servizi.title[1]}</h2>
+      <p class="section-lead">{content.servizi.lead}</p>
+      <div class="service-grid">
+        {content.servizi.items.map((item) => (
+          <article class="mini-card">
+            <span class="distance">{item.tag}</span>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))}
+      </div>
+      <p class="service-note">{content.servizi.note}</p>
+    </div>
+  </section>
+
+  <section id="parcheggio" class="section">
+    <div class="site-shell">
+      <div class="notice">
+        <h2>{content.parcheggio.title[0]}<br />{content.parcheggio.title[1]}</h2>
+        <p set:html={content.parcheggio.text} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:#f0e8dd">
+    <div class="site-shell">
+      <div class="eyebrow">{content.sapori.eyebrow}</div>
+      <h2 class="section-title">{content.sapori.title[0]}<br />{content.sapori.title[1]}</h2>
+      <p class="section-lead">{content.sapori.lead}</p>
+      <div class="food-grid">
+        {content.sapori.items.map((item) => (
+          <article class="mini-card">
+            <span class="distance">{item.tag}</span>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="dintorni" class="section">
+    <div class="site-shell">
+      <div class="eyebrow">{content.dintorni.eyebrow}</div>
+      <h2 class="section-title">{content.dintorni.title[0]}<br />{content.dintorni.title[1]}</h2>
+      <p class="section-lead" set:html={content.dintorni.lead} />
+      <div class="nearby-grid">
+        {content.dintorni.items.map((item) => (
+          <article class="mini-card">
+            <span class="distance">{item.tag}</span>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section" style="background:#ece3d6">
+    <div class="site-shell">
+      <div class="eyebrow">{content.faq.eyebrow}</div>
+      <h2 class="section-title">{content.faq.title[0]}<br />{content.faq.title[1]}</h2>
+      <div class="faq">
+        {content.faq.items.map((item) => (
+          <details>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="site-shell">
+      <div class="eyebrow">{content.sources.eyebrow}</div>
+      <h2 class="section-title">{content.sources.title[0]}<br />{content.sources.title[1]}</h2>
+      <p class="section-lead">{content.sources.lead}</p>
+      <p class="portal-note" set:html={content.sources.portalText} />
+      <div class="sources" aria-label={content.sources.eyebrow}>
+        {content.sources.links.map((link) => (
+          <a class="source-link" href={link.href} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>
+        ))}
+      </div>
+      <p class="credits" set:html={content.sources.creditsHtml} />
+      <p class="credits" set:html={content.sources.ratingNoteHtml} />
+    </div>
+  </section>
+</main>

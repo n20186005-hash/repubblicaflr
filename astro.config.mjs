@@ -3,14 +3,23 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 // UNICO punto in cui configurare il dominio canonico.
-// Inserire qui il dominio HTTPS definitivo quando sarà disponibile.
-const site = '';
+const site = 'https://repubblicaflr.com';
 
 export default defineConfig({
-  site: site || undefined,
+  site,
   output: 'static',
   trailingSlash: 'always',
-  integrations: site ? [sitemap()] : [],
+  i18n: {
+    defaultLocale: 'it',
+    locales: ['it', 'en'],
+    routing: { prefixDefaultLocale: false }
+  },
+  integrations: [
+    sitemap({
+      // Esclude la pagina 404 (già marcata noindex) dalla sitemap generata.
+      filter: (page) => !page.includes('/404/')
+    })
+  ],
   vite: {
     plugins: [tailwindcss()]
   },

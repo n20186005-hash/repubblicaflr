@@ -1,18 +1,46 @@
 ---
 import Logo from './Logo.astro';
+import { it } from '../i18n/it';
+import { en } from '../i18n/en';
+import { langPath, type Lang } from '../i18n/ui';
+import { siteConfig } from '../config';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'it' } = Astro.props;
+const pack = lang === 'it' ? it : en;
+const nav = pack.ui.nav;
+const anchors = {
+  storia: '#storia',
+  visita: '#visita',
+  arrivare: '#come-arrivare',
+  dintorni: '#dintorni',
+  faq: '#faq',
+  servizi: '#servizi'
+};
 ---
 <header class="site-header">
   <div class="site-shell header-inner">
-    <a class="brand" href="/" aria-label="Piazza della Repubblica, pagina iniziale">
+    <a class="brand" href={langPath(lang, '/')} aria-label={`${siteConfig.name} · ${siteConfig.city}`}>
       <Logo />
     </a>
     <nav class="nav" aria-label="Navigazione principale">
-      <a href="/#storia">Storia</a>
-      <a href="/#visita">Visita</a>
-      <a href="/#come-arrivare">Come arrivare</a>
-      <a href="/#dintorni">Dintorni</a>
-      <a href="/#faq">FAQ</a>
+      <a href={`${langPath(lang, '/')}${anchors.storia}`}>{nav.storia}</a>
+      <a href={`${langPath(lang, '/')}${anchors.visita}`}>{nav.visita}</a>
+      <a href={`${langPath(lang, '/')}${anchors.arrivare}`}>{nav.arrivare}</a>
+      <a href={`${langPath(lang, '/')}${anchors.dintorni}`}>{nav.dintorni}</a>
+      <a href={`${langPath(lang, '/')}${anchors.faq}`}>{nav.faq}</a>
+      <a href={`${langPath(lang, '/')}${anchors.servizi}`}>{nav.servizi}</a>
     </nav>
-    <a class="menu-button" href="/#visita">Info visita</a>
+    <div class="header-actions">
+      <a class="menu-button" href={`${langPath(lang, '/')}${anchors.visita}`}>{pack.ui.menuButton}</a>
+      <div class="lang-switch" role="group" aria-label={pack.ui.langSwitchLabel}>
+        <a href="/" hreflang="it" class:list={{ active: lang === 'it' }} aria-current={lang === 'it' ? 'true' : undefined}>IT</a>
+        <span aria-hidden="true">/</span>
+        <a href="/en/" hreflang="en" class:list={{ active: lang === 'en' }} aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+      </div>
+    </div>
   </div>
 </header>
