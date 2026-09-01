@@ -193,14 +193,29 @@ const graphSchema = {
       <h2 class="section-title">{content.distinzione.title[0]}<br />{content.distinzione.title[1]}</h2>
       <p class="section-lead" set:html={content.distinzione.lead} />
       <div class="story-grid">
-        {content.distinzione.items.map((item) => (
+        {content.distinzione.cards.map((card) => (
           <article class="story-card">
-            <span class="story-tag">{item.tag}</span>
-            <h3>{item.title}</h3>
-            <p>{item.text}</p>
+            <span class="story-tag">{card.tag}</span>
+            <h3>{card.title}</h3>
+            <ul class="facts">
+              {card.facts.map((f) => (
+                <li>{f}</li>
+              ))}
+            </ul>
+            <a class="source-link" href={card.mapLink} target="_blank" rel="noopener noreferrer">{content.distinzione.mapCta} ↗</a>
           </article>
         ))}
       </div>
+      <h3 class="name-list-title">{content.distinzione.listTitle}</h3>
+      <ul class="name-list">
+        {content.distinzione.others.map((o) => (
+          <li>
+            <strong>{o.city}</strong>
+            <span>{o.place}</span>
+            <a href={o.mapLink} target="_blank" rel="noopener noreferrer">{content.distinzione.mapCta} ↗</a>
+          </li>
+        ))}
+      </ul>
       <p class="service-note" set:html={content.distinzione.note} />
     </div>
   </section>
@@ -374,3 +389,19 @@ const graphSchema = {
     </div>
   </section>
 </main>
+
+<style>
+  .facts { margin:.7rem 0 1.1rem; padding-left:1.15rem; color:#5d554e; font-size:.94rem; line-height:1.7; display:grid; gap:.45rem; }
+  .facts li::marker { color:var(--wine); }
+  .story-card .source-link { margin-top:.1rem; }
+  .name-list-title { margin:2.8rem 0 .9rem; font-family:Georgia,serif; font-size:1.2rem; color:var(--wine-dark); }
+  .name-list { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+  .name-list li { display:grid; grid-template-columns:120px 1fr auto; gap:14px; align-items:baseline; padding:14px 16px; background:rgba(255,255,255,.55); border:1px solid var(--line); border-left:3px solid var(--gold); }
+  .name-list strong { font-family:Georgia,serif; font-size:1.05rem; color:var(--wine); }
+  .name-list span { color:#5d554e; font-size:.9rem; line-height:1.6; }
+  .name-list a { font-size:.78rem; white-space:nowrap; color:var(--wine); text-underline-offset:3px; }
+  @media (max-width: 760px) {
+    .name-list li { grid-template-columns:1fr; gap:4px; }
+    .name-list a { white-space:normal; }
+  }
+</style>

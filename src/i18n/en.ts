@@ -98,21 +98,59 @@ export const en: LangPack = {
       eyebrow: 'One name, many squares',
       title: ['Not only Florence:', 'a shared name.'],
       lead: '"Piazza della Repubblica" is a common name in Italy and beyond: it celebrates the republican form of the state, but says nothing about what a square actually looks like. Shape, history and character change from city to city. Here is why the one in Florence should not be confused with the others.',
-      items: [
+      cards: [
         {
           tag: 'Rome',
-          title: 'The curved square of the Baths of Diocletian',
-          text: 'The Roman square follows the curve of the Baths of Diocletian and opens onto the portico of via Nazionale; it is dominated by the Fontana delle Najadi. Similar in name, very different in form: circular and monumental, not rectangular like the Florentine one.'
+          title: 'The exedra of the Baths of Diocletian',
+          facts: [
+            'It stands on the great semicircular exedra of the Baths of Diocletian, and for this reason was originally called "Piazza dell’Esedra".',
+            'It was dedicated to the Republic in 1953, by a resolution of the Municipality of Rome.',
+            'Its centre holds the Fontana delle Naiadi, with the bronze sculptures by Mario Rutelli.',
+            'Its sides are framed by the neoclassical porticos designed by Gaetano Koch at the end of the 19th century.',
+            'Behind it lie the basilica of Santa Maria degli Angeli and the National Roman Museum.'
+          ],
+          mapLink: 'https://www.google.com/maps?q=Piazza+della+Repubblica,+Roma'
         },
         {
           tag: 'Paris',
-          title: 'Place de la République',
-          text: 'The Parisian square celebrates the French Republic with the monument to Marianne and the statues of the cities of France. It is a political and commemorative 19th-century space, far from the archaeological and market identity of the Florentine square.'
+          title: 'Place de la République, the square of the Third Republic',
+          facts: [
+            'It was created in 1855 as "Place du Château-d’Eau" and named after the Republic in 1879.',
+            'With 3.4 hectares it is one of the largest squares in Paris, at the border between the 3rd, 10th and 11th arrondissements.',
+            'In the centre stands the Monument to the Republic (1883), crowned by the statue of Marianne.',
+            'The monument’s base carries the statues of the main cities of France.',
+            'It has always been a place for public demonstrations and national commemorations.'
+          ],
+          mapLink: 'https://www.google.com/maps?q=Place+de+la+R%C3%A9publique,+Paris'
+        }
+      ],
+      mapCta: 'See on the map',
+      listTitle: 'In Italy: other squares with the same name',
+      others: [
+        {
+          city: 'Milan',
+          place: 'A large transit square north of the historic centre, on the ring road, between the Central Station and the Isola district.',
+          mapLink: 'https://www.google.com/maps?q=Piazza+della+Repubblica,+Milano'
         },
         {
-          tag: 'Italy',
-          title: 'One name, many stories',
-          text: 'After the birth of the Italian Republic (1946) many cities dedicated a square to the new state. The frequency of the name can mislead: coordinates, shape and history remain unique to each place, so always check which "Piazza della Repubblica" is being referred to.'
+          city: 'Bologna',
+          place: 'It opens right in front of the central railway station: for those arriving by train, it is the gateway to the city.',
+          mapLink: 'https://www.google.com/maps?q=Piazza+della+Repubblica,+Bologna'
+        },
+        {
+          city: 'Perugia',
+          place: 'In the heart of the historic centre, linked to Corso Vannucci, a short walk from the Palazzo dei Priori.',
+          mapLink: 'https://www.google.com/maps?q=Piazza+della+Repubblica,+Perugia'
+        },
+        {
+          city: 'Messina',
+          place: 'A wide square near the central station, on the coast of the Strait of Messina.',
+          mapLink: 'https://www.google.com/maps?q=Piazza+della+Repubblica,+Messina'
+        },
+        {
+          city: 'Catania',
+          place: 'An urban square in Catania, the Sicilian city facing the sea at the foot of Mount Etna.',
+          mapLink: 'https://www.google.com/maps?q=Piazza+della+Repubblica,+Catania'
         }
       ],
       note: 'The Florence square stands out for a unique origin: it occupies the site of the <strong>Roman forum</strong> and the <strong>Old Market</strong>, and the <strong>Colonna dell’Abbondanza</strong> keeps their memory alive. After the demolitions of the Risanamento (1885–1895) it became the "new" square of the centre and, with the birth of the Italian Republic, took the name now shared with other cities. No other Italian "Piazza della Repubblica" carries two thousand years of urban stratification behind it: it is both the city’s living room and the memory of its ancient core.'

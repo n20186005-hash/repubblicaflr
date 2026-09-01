@@ -98,21 +98,59 @@ export const it: LangPack = {
       eyebrow: 'Un nome, molte piazze',
       title: ['Non solo Firenze:', 'un nome condiviso.'],
       lead: '«Piazza della Repubblica» è un nome diffuso in Italia e nel mondo: celebra la forma repubblicana dello Stato, ma non dice nulla di come una piazza è fatta. Forma, storia e carattere cambiano da città a città. Ecco perché quella di Firenze non va confusa con le altre.',
-      items: [
+      cards: [
         {
           tag: 'Roma',
-          title: 'La piazza curva delle Terme di Diocleziano',
-          text: 'La piazza romana segue la curva delle Terme di Diocleziano e si apre sul porticato di via Nazionale; è dominata dalla Fontana delle Najadi. Simile nel nome, diversissima nella forma: circolare e monumentale, non rettangolare come quella fiorentina.'
+          title: 'L’esedra delle Terme di Diocleziano',
+          facts: [
+            'Sorge sull’emiciclo delle Terme di Diocleziano e per questo si chiamava originariamente «Piazza dell’Esedra».',
+            'È stata intitolata alla Repubblica nel 1953, con una delibera del Comune di Roma.',
+            'Al centro ospita la Fontana delle Naiadi, con le sculture in bronzo di Mario Rutelli.',
+            'Ai lati si aprono i portici neoclassici progettati da Gaetano Koch alla fine dell’Ottocento.',
+            'Alle sue spalle si trovano la basilica di Santa Maria degli Angeli e il Museo Nazionale Romano.'
+          ],
+          mapLink: 'https://www.google.com/maps?q=Piazza+della+Repubblica,+Roma'
         },
         {
           tag: 'Parigi',
-          title: 'Place de la République',
-          text: 'La piazza parigina celebra la Repubblica francese con il monumento a Marianne e le statue delle città di Francia. È uno spazio politico e commemorativo dell’Ottocento, lontano dall’identità archeologica e commerciale della piazza fiorentina.'
+          title: 'Place de la République, la piazza della Terza Repubblica',
+          facts: [
+            'Nasce nel 1855 come «Place du Château-d’Eau» e viene intitolata alla Repubblica nel 1879.',
+            'Con 3,4 ettari è una delle piazze più grandi di Parigi, al confine tra i quartieri 3, 10 e 11.',
+            'Al centro sorge il Monumento alla Repubblica (1883), coronato dalla statua di Marianne.',
+            'Il basamento del monumento porta le statue delle principali città di Francia.',
+            'È da sempre luogo di manifestazioni pubbliche e commemorazioni nazionali.'
+          ],
+          mapLink: 'https://www.google.com/maps?q=Place+de+la+R%C3%A9publique,+Paris'
+        }
+      ],
+      mapCta: 'Vedi sulla mappa',
+      listTitle: 'In Italia: altre piazze con lo stesso nome',
+      others: [
+        {
+          city: 'Milano',
+          place: 'Grande piazza di transito a nord del centro storico, sulla circonvallazione, tra Stazione Centrale e il quartiere Isola.',
+          mapLink: 'https://www.google.com/maps?q=Piazza+della+Repubblica,+Milano'
         },
         {
-          tag: 'Italia',
-          title: 'Un nome, storie diverse',
-          text: 'Dopo la nascita della Repubblica italiana (1946) molte città hanno dedicato una piazza al nuovo Stato. La frequenza del nome non deve ingannare: coordinate, forma e storia restano uniche per ogni luogo, e conviene sempre verificare di quale «Piazza della Repubblica» si sta parlando.'
+          city: 'Bologna',
+          place: 'Si apre proprio davanti alla stazione ferroviaria centrale: per chi arriva in treno è la porta della città.',
+          mapLink: 'https://www.google.com/maps?q=Piazza+della+Repubblica,+Bologna'
+        },
+        {
+          city: 'Perugia',
+          place: 'Nel cuore del centro storico, collegata a Corso Vannucci, a due passi dal Palazzo dei Priori.',
+          mapLink: 'https://www.google.com/maps?q=Piazza+della+Repubblica,+Perugia'
+        },
+        {
+          city: 'Messina',
+          place: 'Vasta piazza nei pressi della stazione centrale, sulla costa dello Stretto di Messina.',
+          mapLink: 'https://www.google.com/maps?q=Piazza+della+Repubblica,+Messina'
+        },
+        {
+          city: 'Catania',
+          place: 'Piazza urbana di Catania, città siciliana affacciata sul mare ai piedi dell’Etna.',
+          mapLink: 'https://www.google.com/maps?q=Piazza+della+Repubblica,+Catania'
         }
       ],
       note: 'La piazza di Firenze si distingue per un’origine unica: occupa il sito del <strong>foro romano</strong> e del <strong>Mercato Vecchio</strong>, e la <strong>Colonna dell’Abbondanza</strong> ne conserva la memoria. Dopo le demolizioni del Risanamento (1885–1895) divenne la piazza «nuova» del centro e, con la nascita della Repubblica italiana, prese il nome oggi condiviso con altre città. Nessun’altra «Piazza della Repubblica» italiana ha alle spalle duemila anni di stratificazioni urbane: è insieme il salotto della città e la memoria del suo centro antico.'

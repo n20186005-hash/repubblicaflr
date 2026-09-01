@@ -68,6 +68,19 @@ export interface MiniItem {
   text: string;
 }
 
+export interface DistCard {
+  tag: string;
+  title: string;
+  facts: string[];
+  mapLink: string;
+}
+
+export interface DistOther {
+  city: string;
+  place: string;
+  mapLink: string;
+}
+
 export interface FaqItem {
   q: string;
   a: string;
@@ -106,7 +119,10 @@ export interface PageContent {
     eyebrow: string;
     title: string[];
     lead: string;
-    items: MiniItem[];
+    cards: DistCard[];
+    mapCta: string;
+    listTitle: string;
+    others: DistOther[];
     note: string;
   };
   photo: {
