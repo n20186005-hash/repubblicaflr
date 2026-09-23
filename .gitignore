@@ -1,5 +1,26 @@
+# Dipendenze (generate da pnpm install)
 node_modules/
+
+# Output della build — generato da `astro build`,
+# il deploy su Cloudflare Workers è manuale (wrangler deploy).
 dist/
+
+# Cache interna di Astro
 .astro/
+
+# Cloudflare Workers
 .wrangler/
+.dev.vars
+
+# Variabili d'ambiente locali
+.env
+.env.*
+!.env.example
+
+# Log
+*.log
+pnpm-debug.log*
+
+# Sistema / editor
 .DS_Store
+Thumbs.db

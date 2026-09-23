@@ -1,0 +1,182 @@
+---
+import {
+  getWeather,
+  wmoText,
+  wmoIcon,
+  beaufort,
+  uvLevel,
+  buildAdvice
+} from '../lib/weather';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+let data: Awaited<ReturnType<typeof getWeather>> | null = null;
+let failed = false;
+try {
+  data = await getWeather();
+} catch {
+  failed = true;
+}
+
+const it = lang === 'it';
+const weekdays = it
+  ? ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab']
+  : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+function weekday(d: string): string {
+  const date = new Date(`${d}T00:00:00`);
+  return weekdays[date.getDay()];
+}
+
+function fmt(n: number | undefined): string {
+  if (n === undefined || Number.isNaN(n)) return '–';
+  return Math.round(n).toString();
+}
+
+let advice: ReturnType<typeof buildAdvice> | null = null;
+let updatedLabel = '';
+if (data) {
+  advice = buildAdvice(data, lang);
+  const u = new Date(data.updatedAt);
+  updatedLabel = it
+    ? `Aggiornato alle ${u.toLocaleString('it-IT', { hour: '2-digit', minute: '2-digit' })}`
+    : `Updated at ${u.toLocaleString('en-US', { hour: '2-digit', minute: '2-digit' })}`;
+}
+---
+
+{
+  failed || !data || !advice ? (
+    <section id="meteo" class="section weather-fallback" style="background:#ece3d6">
+      <div class="site-shell">
+        <div class="eyebrow">{it ? 'Meteo' : 'Weather'}</div>
+        <h2 class="section-title">
+          {it ? 'Meteo a' : 'Weather at'} Piazza della Repubblica
+        </h2>
+        <p class="section-lead">
+          {it
+            ? 'Previsioni temporaneamente non disponibili. Controlla il meteo prima di uscire e porta comunque un capo leggero e comodo.'
+            : 'Forecast temporarily unavailable. Check the weather before you head out and pack a light, comfortable layer anyway.'}
+        </p>
+      </div>
+    </section>
+  ) : (
+    <section id="meteo" class="section" style="background:#ece3d6">
+      <div class="site-shell">
+        <div class="eyebrow">{it ? 'Meteo in tempo reale' : 'Live weather'}</div>
+        <h2 class="section-title">
+          {it ? 'Meteo a' : 'Weather at'} Piazza della Repubblica
+        </h2>
+        <p class="section-lead">
+          {it
+            ? 'Condizioni attuali e andamento dei prossimi giorni, per decidere come vestirsi e quando uscire.'
+            : 'Current conditions and the next days at a glance, to plan what to wear and when to go.'}
+        </p>
+
+        <div class="weather-grid">
+          <article class="weather-now">
+            <div class="now-head">
+              <span class="now-icon" aria-hidden="true">{wmoIcon(data.current.code)}</span>
+              <div>
+                <div class="now-temp">{fmt(data.current.temperature)}°C</div>
+                <div class="now-desc">{wmoText(data.current.code, lang)}</div>
+              </div>
+            </div>
+            <ul class="now-stats">
+              <li><span>{it ? 'Percepita' : 'Feels like'}</span><strong>{fmt(data.current.apparent)}°C</strong></li>
+              <li><span>{it ? 'Umidità' : 'Humidity'}</span><strong>{fmt(data.current.humidity)}%</strong></li>
+              <li>
+                <span>{it ? 'Vento' : 'Wind'}</span>
+                <strong>{beaufort(data.current.windKmh)} Bft · {fmt(data.current.windKmh)} km/h</strong>
+              </li>
+              <li><span>{it ? 'Pioggia' : 'Rain'}</span><strong>{fmt(data.current.precipProb)}%</strong></li>
+              <li>
+                <span>{it ? 'Indice UV' : 'UV index'}</span>
+                <strong>{fmt(data.days[0]?.uv)} · {uvLevel(data.days[0]?.uv ?? 0, lang)}</strong>
+              </li>
+            </ul>
+            <p class="weather-updated">{updatedLabel}</p>
+          </article>
+
+          <article class="weather-days">
+            <h3 class="days-title">{it ? 'Prossimi giorni' : 'Next days'}</h3>
+            <ul class="days-list">
+              {data.days.slice(0, 7).map((d, i) => (
+                <li>
+                  <span class="days-name">{i === 0 ? (it ? 'Oggi' : 'Today') : weekday(d.date)}</span>
+                  <span class="days-icon" aria-hidden="true">{wmoIcon(d.code)}</span>
+                  <span class="days-desc">{wmoText(d.code, lang)}</span>
+                  <span class="days-temp">{fmt(d.tMin)}° / {fmt(d.tMax)}°</span>
+                  <span class="days-rain">{fmt(d.precipProb)}{it ? '% pioggia' : '% rain'}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        </div>
+
+        {advice && (advice.risk.length > 0 || advice.outfit.length > 0 || advice.plan.length > 0 || advice.items.length > 0) && (
+          <div class="advice">
+            {advice.risk.length > 0 && (
+              <div class="advice-card risk">
+                <h3>{it ? 'Attenzione' : 'Heads up'}</h3>
+                <ul>{advice.risk.map((r) => <li>{r}</li>)}</ul>
+              </div>
+            )}
+            {advice.outfit.length > 0 && (
+              <div class="advice-card">
+                <h3>{it ? 'Come vestirsi' : 'What to wear'}</h3>
+                <ul>{advice.outfit.map((r) => <li>{r}</li>)}</ul>
+              </div>
+            )}
+            {advice.plan.length > 0 && (
+              <div class="advice-card">
+                <h3>{it ? 'Cosa fare' : 'What to do'}</h3>
+                <ul>{advice.plan.map((r) => <li>{r}</li>)}</ul>
+              </div>
+            )}
+            {advice.items.length > 0 && (
+              <div class="advice-card">
+                <h3>{it ? 'Da portare' : 'To bring'}</h3>
+                <ul>{advice.items.map((r) => <li>{r}</li>)}</ul>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .weather-grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:18px; margin-top:2rem; }
+  .weather-now, .weather-days { background:var(--white); border:1px solid var(--line); padding:clamp(22px,3vw,34px); box-shadow:0 10px 32px rgba(40,29,20,.06); }
+  .now-head { display:flex; align-items:center; gap:18px; }
+  .now-icon { font-size:3rem; line-height:1; }
+  .now-temp { font-family:Georgia,serif; font-size:2.8rem; line-height:1; }
+  .now-desc { color:#5b544e; font-size:.95rem; }
+  .now-stats { list-style:none; margin:1.6rem 0 0; padding:0; display:grid; gap:10px; }
+  .now-stats li { display:grid; grid-template-columns:1fr auto; gap:14px; padding:10px 0; border-top:1px solid var(--line); font-size:.94rem; }
+  .now-stats span { color:#786f66; }
+  .now-stats strong { font-family:Georgia,serif; font-weight:500; }
+  .weather-updated { margin:1.2rem 0 0; font-size:.74rem; color:#908579; letter-spacing:.04em; }
+  .days-title { margin:0 0 1rem; font-size:1.25rem; }
+  .days-list { list-style:none; margin:0; padding:0; display:grid; gap:2px; }
+  .days-list li { display:grid; grid-template-columns:64px 28px 1fr auto; gap:12px; align-items:center; padding:9px 0; border-top:1px solid var(--line); font-size:.9rem; }
+  .days-list li:first-child { border-top:0; }
+  .days-name { font-weight:700; color:var(--wine); }
+  .days-icon { font-size:1.2rem; }
+  .days-desc { color:#5b544e; }
+  .days-temp { font-family:Georgia,serif; }
+  .days-rain { color:#786f66; font-size:.8rem; }
+  .advice { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; margin-top:18px; }
+  .advice-card { background:rgba(255,253,249,.7); border:1px solid var(--line); border-left:3px solid var(--gold); padding:18px 20px; }
+  .advice-card.risk { border-left-color:#a23b2e; background:rgba(162,59,46,.06); }
+  .advice-card h3 { margin:0 0 .5rem; font-size:1.05rem; }
+  .advice-card ul { margin:0; padding-left:1.1rem; display:grid; gap:.4rem; color:#565049; font-size:.9rem; line-height:1.6; }
+  @media (max-width: 820px) {
+    .weather-grid, .advice { grid-template-columns:1fr; }
+  }
+</style>

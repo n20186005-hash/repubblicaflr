@@ -12,6 +12,10 @@ export const siteConfig = {
   domain: DOMAIN,
   baseUrl: BASE_URL,
 
+  // Nome SEO canonico: "Nome attrazione + Città + Guida Turistica".
+  // Formato usato per og:site_name, manifest e coerenza tra le lingue.
+  siteName: 'Piazza della Repubblica Firenze — Guida Turistica',
+
   // Entità
   name: 'Piazza della Repubblica',
   alternateNames: ['Piazza della Repubblica Firenze', 'Piazza della Repubblica di Firenze'],
@@ -58,6 +62,11 @@ export const siteConfig = {
   // Immagini: copie locali; provenienza e licenze in CREDITS.md
   heroImage: '/images/piazza-repubblica-hero.jpg',
   ogImage: '/images/piazza-repubblica-hero.jpg',
+  // Dimensioni reali del file JPEG hero (2000x1300) per i meta OG completi.
+  ogImageWidth: 2000,
+  ogImageHeight: 1300,
+  // Alt testuale canonico del hero (template SEO: "Nome - Main view in Città, Paese").
+  heroImageAlt: `Piazza della Repubblica - Main view in Firenze, Italia`,
   galleryImages: [
     '/images/piazza-repubblica-arch.jpg',
     '/images/piazza-repubblica-carousel.jpg',

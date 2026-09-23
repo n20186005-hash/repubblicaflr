@@ -1,13 +1,15 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import cloudflare from '@astrojs/cloudflare';
 
 // UNICO punto in cui configurare il dominio canonico.
 const site = 'https://repubblicaflr.com';
 
 export default defineConfig({
   site,
-  output: 'static',
+  output: 'server',
+  adapter: cloudflare({ imageService: 'compile', session: false }),
   trailingSlash: 'always',
   i18n: {
     defaultLocale: 'it',

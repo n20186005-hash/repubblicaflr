@@ -2,9 +2,9 @@ import type { LangPack } from './ui';
 
 export const en: LangPack = {
   content: {
-    metaTitle: 'Piazza della Repubblica (Florence) — Visitor Guide, History & Location',
+    metaTitle: 'Piazza della Repubblica Florence — how to get there, map & what to see',
     metaDescription:
-      'Discover Piazza della Repubblica, Florence’s central square: history from the Roman forum to the city salon, stories and legends, map, transport, ZTL, costs, visit times, services and comfort, food and nearby landmarks.',
+      'Piazza della Repubblica in Florence: free, open 24/7, in the city centre. Find how to get there (train, ZTL, map), its history, the carousel and nearby sights.',
     hero: {
       eyebrow: 'Florence · Historic centre · Tuscany',
       titleLine1: 'Piazza della',
@@ -285,8 +285,87 @@ export const en: LangPack = {
         {
           tag: 'Connectivity',
           title: 'Wi-Fi and phone',
-          text: 'The centre offers public Wi-Fi networks and many venues provide free connection to customers. Mobile data coverage is generally good across the area.'
+          text: 'The centre offers public Wi-Fi networks and many venues provide connection to customers. Mobile data coverage is generally good across the area.'
         }
+      ]
+    },
+    seasonal: {
+      eyebrow: 'When to come',
+      title: ['Four seasons,', 'four ways to visit.'],
+      lead: 'Florence has a Mediterranean climate, with hot, dry summers and mild, rainy winters. The table summarises the reference mean pattern (30-year climatology) to help you choose the period.',
+      columns: [
+        { season: 'Spring', months: 'Mar–May', weather: 'Mild and changeable, some rain.', comfort: 'Pleasant, ideal for walking.', crowd: 'Growing towards May.', tip: 'Bring a light, comfortable layer for changing skies.' },
+        { season: 'Summer', months: 'Jun–Aug', weather: 'Hot and sunny, rarely rainy.', comfort: 'Hot at midday.', crowd: 'Peak visitors in July–August.', tip: 'Go early morning or at sunset; seek shade at noon.' },
+        { season: 'Autumn', months: 'Sep–Nov', weather: 'Mild, with more frequent rain.', comfort: 'Very enjoyable for walks.', crowd: 'Calmer after September.', tip: 'An umbrella helps: paving can get wet.' },
+        { season: 'Winter', months: 'Dec–Feb', weather: 'Cool and humid, frequent rain.', comfort: 'Cold in the early hours, often clear by day.', crowd: 'Low, except holidays.', tip: 'Warm jacket for morning and evening; mind damp steps.' }
+      ],
+      note: 'Values are indicative and based on reference climatologies; daily conditions may differ. For the exact day, use the weather module at the top of this section.'
+    },
+    itineraries: {
+      eyebrow: 'How to plan the visit',
+      title: ['Itineraries for', 'every kind of visitor.'],
+      lead: 'The square is a pedestrian hub of the centre and fits easily into wider routes. Here are suggestions by group composition and by duration, to be adapted to your own pace.',
+      groups: [
+        {
+          tag: 'Families',
+          title: 'With children',
+          steps: [
+            { time: 'Morning', title: 'Square and carousel', text: 'Look at the Arcone and the Column of Abundance; the carousel is an immediate draw for younger visitors.' },
+            { time: 'Shortly after', title: 'Break under the porticoes', text: 'The loggias give shade and shelter; good for a pause and a snack brought from home.' },
+            { time: 'Towards noon', title: 'Detour to the Duomo', text: 'A few minutes on foot, Piazza del Duomo extends the visit with towers and the dome.' }
+          ]
+        },
+        {
+          tag: 'Photography & nature',
+          title: 'Light and perspectives',
+          steps: [
+            { time: 'Dawn / early morning', title: 'Raking light', text: 'Low light shapes the Arcone and porticoes; few people around.' },
+            { time: 'Late afternoon', title: 'Volumes and shadows', text: 'The low sun brings out contrasts between pale stone and long shadows.' },
+            { time: 'Evening', title: 'Urban atmosphere', text: 'Frame the lively square and the historic café signage.' }
+          ]
+        },
+        {
+          tag: 'Low effort',
+          title: 'Accessible and relaxed',
+          steps: [
+            { time: 'At ease', title: 'Step-free', text: 'The square is open space and mostly flat, connected on foot to the Duomo and Signoria.' },
+            { time: 'Breaks', title: 'Seats and shade', text: 'Use the porticoes to rest in the shade between monuments.' },
+            { time: 'Services', title: 'Close to everything', text: 'Public toilets, ATMs and pharmacies are nearby; check local hours.' }
+          ]
+        }
+      ],
+      standard: {
+        half: {
+          title: 'Half-day itinerary',
+          duration: 'About 2–3 hours',
+          steps: [
+            { time: '0:00', title: 'Piazza della Repubblica', text: 'Arcone, Column of Abundance, carousel and on-site history.' },
+            { time: '0:45', title: 'Piazza del Duomo', text: 'Cathedral, Baptistery and Giotto’s Campanile a few minutes away.' },
+            { time: '1:30', title: 'Piazza della Signoria', text: 'Palazzo Vecchio and the Loggia dei Lanzi, the civic heart.' }
+          ]
+        },
+        full: {
+          title: 'Full-day itinerary',
+          duration: 'About 5–6 hours',
+          steps: [
+            { time: '0:00', title: 'Piazza della Repubblica', text: 'Start from the centre, reading the history and the city map.' },
+            { time: '1:00', title: 'Piazza del Duomo', text: 'Monumental complex and museums of choice.' },
+            { time: '2:30', title: 'Piazza della Signoria & Palazzo Strozzi', text: 'Civic power and Renaissance architecture.' },
+            { time: '4:00', title: 'Ponte Vecchio', text: 'Pedestrian walk to the river and back.' }
+          ]
+        }
+      }
+    },
+    responsibility: {
+      eyebrow: 'Culture and responsibility',
+      title: ['Visit with', 'respect and awareness.'],
+      lead: 'The square is public heritage and a historic site lived in every day. A few simple rules help preserve it and share the space with residents and other visitors.',
+      items: [
+        { tag: 'Heritage', title: 'Respect the monuments', text: 'Do not climb on plinths, columns or street furniture; the historic stone is fragile and wears down.' },
+        { tag: 'Waste', title: 'Zero litter on the ground', text: 'Take your rubbish with you: bins are in the square, but the centre is busy all day.' },
+        { tag: 'Water', title: 'Water and hydration', text: 'Public fountains in the centre let you refill reusable bottles; use your own container.' },
+        { tag: 'Sharing', title: 'Shared space', text: 'The square is also a thoroughfare and local life: keep pavements and entrances clear.' },
+        { tag: 'Safety', title: 'Care and calm', text: 'Historic paving and crowds call for careful steps, especially with children or luggage.' }
       ]
     },
     parcheggio: {
@@ -386,6 +465,14 @@ export const en: LangPack = {
         {
           q: 'Are there public toilets, ATMs or pharmacies nearby?',
           a: 'Yes: around the square you will find service categories such as public toilets, ATMs, pharmacies (including duty pharmacies), shops and dining. As an independent guide we do not name specific venues; for hours and prices rely on updated local information.'
+        },
+        {
+          q: 'How do I set the navigator for Piazza della Repubblica?',
+          a: 'Set the destination to “Piazza della Repubblica, 50123 Florence”. The square is in the historic centre and subject to the ZTL: if driving, leave the car in peripheral car parks and continue on foot or by public transport. The coordinates are 43.77151, 11.25402 and the map is embedded in the “How to get there” section.'
+        },
+        {
+          q: 'Where is the map and how do I get directions for Piazza della Repubblica?',
+          a: 'In the “How to get there” section you will find the embedded Google Maps map and routes from the station, tramway, taxi, bus and the Duomo, with the address (Piazza della Repubblica, 50123 Florence) and coordinates. You can also open the direct map from the button at the top.'
         }
       ]
     },

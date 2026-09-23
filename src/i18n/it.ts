@@ -2,9 +2,9 @@ import type { LangPack } from './ui';
 
 export const it: LangPack = {
   content: {
-    metaTitle: 'Piazza della Repubblica (Firenze) — Guida alla visita, storia e mappa',
+    metaTitle: 'Piazza della Repubblica Firenze — come arrivare, mappa e cosa vedere',
     metaDescription:
-      'Scopri Piazza della Repubblica, la piazza centrale di Firenze: storia dal foro romano al salotto cittadino, storie e leggende, mappa, trasporti, ZTL, costi, tempi di visita, servizi e comfort, sapori e luoghi vicini.',
+      'Piazza della Repubblica a Firenze: al centro della città, gratuita e sempre aperta. Scopri come arrivare (stazione, ZTL, mappa), la storia, la giostra e cosa vedere nei dintorni.',
     hero: {
       eyebrow: 'Firenze · Centro storico · Toscana',
       titleLine1: 'Piazza della',
@@ -285,8 +285,87 @@ export const it: LangPack = {
         {
           tag: 'Connettività',
           title: 'Wi-Fi e telefono',
-          text: 'Il centro dispone di reti Wi-Fi pubbliche e molti locali offrono connessione gratuita ai clienti. La copertura dei dati mobili è generalmente buona in tutta l’area.'
+          text: 'Il centro dispone di reti Wi-Fi pubbliche e molti locali offrono connessione ai clienti. La copertura dei dati mobili è generalmente buona in tutta l’area.'
         }
+      ]
+    },
+    seasonal: {
+      eyebrow: 'Quando venire',
+      title: ['Quattro stagioni,', 'quattro modi di visitare.'],
+      lead: 'Il clima di Firenze è mediterraneo, con estati calde e secche e inverni miti e piovosi. La tabella riassume l’andamento medio di riferimento (climatologia trentennale) per orientare la scelta del periodo.',
+      columns: [
+        { season: 'Primavera', months: 'Mar–Mag', weather: 'Mite e variabile, qualche pioggia.', comfort: 'Piacevole, ideale per camminare.', crowd: 'In crescita verso maggio.', tip: 'Porta un capo leggero e comodo per il variare del cielo.' },
+        { season: 'Estate', months: 'Giu–Ago', weather: 'Calda e soleggiata, raramente piovosa.', comfort: 'Caldo nelle ore centrali.', crowd: 'Picco di visitatori a luglio–agosto.', tip: 'Esci la mattina presto o al tramonto; cerca ombra a mezzogiorno.' },
+        { season: 'Autunno', months: 'Set–Nov', weather: 'Mite, con piogge più frequenti.', comfort: 'Molto gradevole per le passeggiate.', crowd: 'Più calmo dopo settembre.', tip: 'Ombrello utile: il lastricato può bagnarsi.' },
+        { season: 'Inverno', months: 'Dic–Feb', weather: 'Fresco e umido, piogge frequenti.', comfort: 'Freddo nelle prime ore, spesso limpido di giorno.', crowd: 'Basso, salvo le festività.', tip: 'Giacca calda per mattina e sera; attenzione alle scalinate umide.' }
+      ],
+      note: 'I valori sono indicativi e derivati da climatologie di riferimento; le condizioni giornaliere possono discostarsi. Per la giornata esatta consulta il modulo meteo in cima a questa sezione.'
+    },
+    itineraries: {
+      eyebrow: 'Come organizzare la visita',
+      title: ['Itinerari per', 'ogni tipo di visitatore.'],
+      lead: 'La piazza è un nodo pedonale del centro: si inserisce facilmente in percorsi più ampi. Ecco proposte per composizione del gruppo e per durata, da adattare al ritmo di ciascuno.',
+      groups: [
+        {
+          tag: 'Famiglie',
+          title: 'Con bambini',
+          steps: [
+            { time: 'Mattina', title: 'Piazza e giostra', text: 'Osserva l’Arcone e la Colonna dell’Abbondanza; la giostra è un punto d’interesse immediato per i più piccoli.' },
+            { time: 'Poco dopo', title: 'Sosta nei portici', text: 'I loggiati offrono ombra e riparo; utili per una pausa e uno spuntino portato da casa.' },
+            { time: 'Verso mezzogiorno', title: 'Diramazione al Duomo', text: 'A pochi minuti a piedi, Piazza del Duomo amplia la visita con torri e cupola.' }
+          ]
+        },
+        {
+          tag: 'Fotografia e natura',
+          title: 'Luce e prospettive',
+          steps: [
+            { time: 'Alba / primo mattino', title: 'Luci radenti', text: 'La luce bassa modella l’Arcone e i portici; poche persone in giro.' },
+            { time: 'Tardo pomeriggio', title: 'Volumi e ombre', text: 'Il sole basso esalta i contrasti tra pietra chiara e ombre lunghe.' },
+            { time: 'Sera', title: 'Atmosfera urbana', text: 'Inquadra la piazza animata e le insegne storiche dei caffè.' }
+          ]
+        },
+        {
+          tag: 'Basso sforzo',
+          title: 'Accessibile e tranquilla',
+          steps: [
+            { time: 'Comodo', title: 'Senza scale', text: 'La piazza è spazio aperto e prevalentemente pianeggiante, collegata a piedi a Duomo e Signoria.' },
+            { time: 'Pause', title: 'Sedute e ombra', text: 'Scegli i portici per riposare all’ombra tra un monumento e l’altro.' },
+            { time: 'Servizi', title: 'Vicino a tutto', text: 'Bagni pubblici, bancomat e farmacie sono nei dintorni; verifica orari in loco.' }
+          ]
+        }
+      ],
+      standard: {
+        half: {
+          title: 'Itinerario di mezza giornata',
+          duration: 'Circa 2–3 ore',
+          steps: [
+            { time: '0:00', title: 'Piazza della Repubblica', text: 'Arcone, Colonna dell’Abbondanza, giostra e lettura della storia sul posto.' },
+            { time: '0:45', title: 'Piazza del Duomo', text: 'Cattedrale, Battistero e Campanile di Giotto a pochi minuti.' },
+            { time: '1:30', title: 'Piazza della Signoria', text: 'Palazzo Vecchio e Loggia dei Lanzi, cuore civico della città.' }
+          ]
+        },
+        full: {
+          title: 'Itinerario di giornata intera',
+          duration: 'Circa 5–6 ore',
+          steps: [
+            { time: '0:00', title: 'Piazza della Repubblica', text: 'Avvio dal centro, con lettura di storia e carta del centro.' },
+            { time: '1:00', title: 'Piazza del Duomo', text: 'Complesso monumentale e musei a scelta.' },
+            { time: '2:30', title: 'Piazza della Signoria e Palazzo Strozzi', text: 'Potere civico e architettura rinascimentale.' },
+            { time: '4:00', title: 'Ponte Vecchio', text: 'Passeggiata pedonale fino al fiume e ritorno.' }
+          ]
+        }
+      }
+    },
+    responsibility: {
+      eyebrow: 'Cultura e responsabilità',
+      title: ['Visitare con', 'rispetto e consapevolezza.'],
+      lead: 'La piazza è un bene pubblico e un sito storico vissuto quotidianamente. Alcune norme semplici aiutano a preservarlo e a condividere lo spazio con residenti e altri visitatori.',
+      items: [
+        { tag: 'Patrimonio', title: 'Rispetta i monumenti', text: 'Non arrampicarti su basamenti, colonne o arredi; la pietra storica è fragile e soggetta a usura.' },
+        { tag: 'Rifiuti', title: 'Zero rifiuti a terra', text: 'Porta via i tuoi rifiuti: i cestini sono presenti in piazza, ma il centro è frequentato tutto il giorno.' },
+        { tag: 'Acqua', title: 'Acqua e idratazione', text: 'Le fontanelle pubbliche del centro permettono di riempire borracce riutilizzabili; usa contenitori propri.' },
+        { tag: 'Convivenza', title: 'Spazio condiviso', text: 'La piazza è anche luogo di passaggio e di vita locale: lascia liberi i marciapiedi e gli accessi.' },
+        { tag: 'Sicurezza', title: 'Attenzione e calma', text: 'Pavimentazione storica e affollamento richiedono passo attento, specialmente con bambini o bagagli.' }
       ]
     },
     parcheggio: {
@@ -386,6 +465,14 @@ export const it: LangPack = {
         {
           q: 'Ci sono bagni pubblici, bancomat o farmacie nelle vicinanze?',
           a: 'Sì: nei dintorni sono disponibili categorie di servizio come bagni pubblici, bancomat, farmacie (anche di turno), negozi e ristorazione. Come guida indipendente non segnaliamo nomi di attività; per orari e tariffe affidati alle informazioni locali aggiornate.'
+        },
+        {
+          q: 'Come si imposta il navigatore per Piazza della Repubblica?',
+          a: 'Imposta come destinazione «Piazza della Repubblica, 50123 Firenze». La piazza è nel centro storico e soggetta a ZTL: chi guida conviene lasciare l’auto nei parcheggi periferici e proseguire a piedi o con i mezzi. Le coordinate sono 43.77151, 11.25402 e la mappa è integrata nella sezione «Come arrivare».'
+        },
+        {
+          q: 'Dov’è la mappa e quali sono le indicazioni per Piazza della Repubblica?',
+          a: 'Nella sezione «Come arrivare» trovi la mappa di Google Maps integrata e i percorsi da stazione, tramvia, taxi, autobus e dal Duomo, con indirizzo (Piazza della Repubblica, 50123 Firenze) e coordinate. Puoi anche aprire la mappa diretta dal pulsante in alto.'
         }
       ]
     },

@@ -1,6 +1,7 @@
 ---
 import { siteConfig } from '../config';
 import { type Lang, type PageContent, type UiChrome } from '../i18n/ui';
+import WeatherSection from './WeatherSection.astro';
 
 interface Props {
   lang: Lang;
@@ -20,6 +21,29 @@ const descriptionForSchema =
     ? 'Piazza storica nel centro di Firenze, sul sito dell’antico foro romano e del Mercato Vecchio, trasformata nell’assetto attuale durante il Risanamento ottocentesco.'
     : 'Historic square in the centre of Florence, on the site of the ancient Roman forum and the Old Market, reshaped into its current layout during the 19th-century Risanamento.';
 
+// Etichette localizzate per le nuove sezioni (tabella stagioni / itinerari).
+const lbl = lang === 'it'
+  ? {
+      season: 'Stagione',
+      months: 'Mesi',
+      weather: 'Meteo',
+      comfort: 'Comfort',
+      crowd: 'Affollamento',
+      tip: 'Consiglio',
+      byGroup: 'Itinerari per tipo di visitatore',
+      byDuration: 'Itinerari per durata'
+    }
+  : {
+      season: 'Season',
+      months: 'Months',
+      weather: 'Weather',
+      comfort: 'Comfort',
+      crowd: 'Crowds',
+      tip: 'Tip',
+      byGroup: 'Itineraries by visitor type',
+      byDuration: 'Itineraries by duration'
+    };
+
 const attractionSchema = {
   '@context': 'https://schema.org',
   '@type': ['TouristAttraction', 'Place'],
@@ -31,6 +55,12 @@ const attractionSchema = {
   image: [siteConfig.heroImage, ...siteConfig.galleryImages].map((src) => new URL(src, siteUrl).href),
   isAccessibleForFree: true,
   publicAccess: true,
+  // Identifica il tipo turistico (utile per filtri Google Things to do / Tourist attractions).
+  touristType: 'https://schema.org/TouristAttraction',
+  availableLanguage: [
+    { '@type': 'Language', name: 'Italiano', alternateName: 'it' },
+    { '@type': 'Language', name: 'English', alternateName: 'en' }
+  ],
   address: {
     '@type': 'PostalAddress',
     streetAddress: siteConfig.streetAddress,
@@ -132,6 +162,7 @@ const graphSchema = {
       alt={`${siteConfig.name} - Main view in ${siteConfig.city}, ${siteConfig.country}`}
       width="2000"
       height="1333"
+      decoding="async"
     />
     <div class="site-shell hero-content">
       <div class="eyebrow">{content.hero.eyebrow}</div>
@@ -358,6 +389,105 @@ const graphSchema = {
     </div>
   </section>
 
+  <WeatherSection lang={lang} />
+
+  <section id="stagioni" class="section">
+    <div class="site-shell">
+      <div class="eyebrow">{content.seasonal.eyebrow}</div>
+      <h2 class="section-title">{content.seasonal.title[0]}<br />{content.seasonal.title[1]}</h2>
+      <p class="section-lead">{content.seasonal.lead}</p>
+      <div class="season-table" role="region" aria-label={content.seasonal.eyebrow}>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{lbl.season}</th>
+              <th scope="col">{lbl.months}</th>
+              <th scope="col">{lbl.weather}</th>
+              <th scope="col">{lbl.comfort}</th>
+              <th scope="col">{lbl.crowd}</th>
+              <th scope="col">{lbl.tip}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {content.seasonal.columns.map((row) => (
+              <tr>
+                <th scope="row">{row.season}</th>
+                <td>{row.months}</td>
+                <td>{row.weather}</td>
+                <td>{row.comfort}</td>
+                <td>{row.crowd}</td>
+                <td>{row.tip}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="service-note">{content.seasonal.note}</p>
+    </div>
+  </section>
+
+  <section id="itinerari" class="section" style="background:#f0e8dd">
+    <div class="site-shell">
+      <div class="eyebrow">{content.itineraries.eyebrow}</div>
+      <h2 class="section-title">{content.itineraries.title[0]}<br />{content.itineraries.title[1]}</h2>
+      <p class="section-lead">{content.itineraries.lead}</p>
+
+      <h3 class="name-list-title">{lbl.byGroup}</h3>
+      <div class="route-grid">
+        {content.itineraries.groups.map((g) => (
+          <article class="route-card">
+            <span class="story-tag">{g.tag}</span>
+            <h4>{g.title}</h4>
+            <ol class="route-steps">
+              {g.steps.map((s) => (
+                <li><strong>{s.time}</strong> · {s.title}<br /><span>{s.text}</span></li>
+              ))}
+            </ol>
+          </article>
+        ))}
+      </div>
+
+      <h3 class="name-list-title">{lbl.byDuration}</h3>
+      <div class="route-grid">
+        <article class="route-card">
+          <span class="story-tag">{content.itineraries.standard.half.duration}</span>
+          <h4>{content.itineraries.standard.half.title}</h4>
+          <ol class="route-steps">
+            {content.itineraries.standard.half.steps.map((s) => (
+              <li><strong>{s.time}</strong> · {s.title}<br /><span>{s.text}</span></li>
+            ))}
+          </ol>
+        </article>
+        <article class="route-card">
+          <span class="story-tag">{content.itineraries.standard.full.duration}</span>
+          <h4>{content.itineraries.standard.full.title}</h4>
+          <ol class="route-steps">
+            {content.itineraries.standard.full.steps.map((s) => (
+              <li><strong>{s.time}</strong> · {s.title}<br /><span>{s.text}</span></li>
+            ))}
+          </ol>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="responsabilita" class="section">
+    <div class="site-shell">
+      <div class="eyebrow">{content.responsibility.eyebrow}</div>
+      <h2 class="section-title">{content.responsibility.title[0]}<br />{content.responsibility.title[1]}</h2>
+      <p class="section-lead">{content.responsibility.lead}</p>
+      <div class="service-grid">
+        {content.responsibility.items.map((item) => (
+          <article class="mini-card">
+            <span class="distance">{item.tag}</span>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <section id="faq" class="section" style="background:#ece3d6">
     <div class="site-shell">
       <div class="eyebrow">{content.faq.eyebrow}</div>
@@ -404,4 +534,18 @@ const graphSchema = {
     .name-list li { grid-template-columns:1fr; gap:4px; }
     .name-list a { white-space:normal; }
   }
+  .season-table { margin-top:2rem; overflow-x:auto; border:1px solid var(--line); background:var(--white); }
+  .season-table table { width:100%; border-collapse:collapse; font-size:.9rem; }
+  .season-table th, .season-table td { text-align:left; padding:14px 16px; border-bottom:1px solid var(--line); vertical-align:top; }
+  .season-table thead th { background:rgba(109,29,45,.06); color:var(--wine); font-family:Georgia,serif; font-weight:600; font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; }
+  .season-table tbody th[scope="row"] { font-family:Georgia,serif; color:var(--wine); white-space:nowrap; }
+  .season-table tbody tr:last-child th, .season-table tbody tr:last-child td { border-bottom:0; }
+  .route-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:1.4rem; }
+  .route-card { background:var(--white); border:1px solid var(--line); border-left:4px solid var(--gold); padding:clamp(20px,3vw,30px); box-shadow:0 10px 32px rgba(40,29,20,.05); }
+  .route-card h4 { margin:.5rem 0 .9rem; font-size:1.3rem; }
+  .route-steps { margin:0; padding-left:1.2rem; display:grid; gap:.9rem; color:#554e48; font-size:.92rem; line-height:1.6; }
+  .route-steps strong { color:var(--wine); font-family:Georgia,serif; }
+  .route-steps span { color:#625a53; }
+  @media (max-width: 900px) { .route-grid { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width: 620px) { .route-grid { grid-template-columns:1fr; } }
 </style>

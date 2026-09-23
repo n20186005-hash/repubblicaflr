@@ -68,6 +68,39 @@ export interface MiniItem {
   text: string;
 }
 
+export interface SeasonRow {
+  season: string;
+  months: string;
+  weather: string;
+  comfort: string;
+  crowd: string;
+  tip: string;
+}
+
+export interface ItineraryStep {
+  time: string;
+  title: string;
+  text: string;
+}
+
+export interface ItineraryGroup {
+  tag: string;
+  title: string;
+  steps: ItineraryStep[];
+}
+
+export interface ItineraryStandard {
+  title: string;
+  duration: string;
+  steps: ItineraryStep[];
+}
+
+export interface ResponsibilityItem {
+  tag: string;
+  title: string;
+  text: string;
+}
+
 export interface DistCard {
   tag: string;
   title: string;
@@ -148,6 +181,26 @@ export interface PageContent {
     lead: string;
     note: string;
     items: MiniItem[];
+  };
+  seasonal: {
+    eyebrow: string;
+    title: string[];
+    lead: string;
+    columns: SeasonRow[];
+    note: string;
+  };
+  itineraries: {
+    eyebrow: string;
+    title: string[];
+    lead: string;
+    groups: ItineraryGroup[];
+    standard: { half: ItineraryStandard; full: ItineraryStandard };
+  };
+  responsibility: {
+    eyebrow: string;
+    title: string[];
+    lead: string;
+    items: ResponsibilityItem[];
   };
   parcheggio: { title: string[]; text: string };
   sapori: {
