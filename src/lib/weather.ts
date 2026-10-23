@@ -262,8 +262,8 @@ export function buildAdvice(d: WeatherData, lang: Lang): Advice {
   } else if (code === 3) {
     advice.plan.push(
       t(
-        'Luce morbida e senza afa: ottima per stare a lungo all’aperto e per fotografare.',
-        'Soft, humid-free light: great for long outdoor time and for photography.'
+        'Cielo nuvoloso: luce diffusa per le fotografie; pianifica il tempo all’aperto in base alle condizioni effettive.',
+        'Cloudy sky: diffuse light for photographs; plan outdoor time according to the actual conditions.'
       )
     );
   }
