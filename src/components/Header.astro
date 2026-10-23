@@ -2,7 +2,7 @@
 import Logo from './Logo.astro';
 import { it } from '../i18n/it';
 import { en } from '../i18n/en';
-import { langPath, type Lang } from '../i18n/ui';
+import { langPath, logicalPath, type Lang } from '../i18n/ui';
 import { siteConfig } from '../config';
 
 interface Props {
@@ -12,6 +12,8 @@ interface Props {
 const { lang = 'it' } = Astro.props;
 const pack = lang === 'it' ? it : en;
 const nav = pack.ui.nav;
+const logicalPage = logicalPath(lang, Astro.url.pathname);
+const currentPage = ['/', '/privacy/', '/termini/', '/cookie/'].includes(logicalPage) ? logicalPage : '/';
 const anchors = {
   storia: '#storia',
   distinzione: '#distinzione',
@@ -39,9 +41,9 @@ const anchors = {
     <div class="header-actions">
       <a class="menu-button" href={`${langPath(lang, '/')}${anchors.visita}`}>{pack.ui.menuButton}</a>
       <div class="lang-switch" role="group" aria-label={pack.ui.langSwitchLabel}>
-        <a href="/" hreflang="it" class:list={{ active: lang === 'it' }} aria-current={lang === 'it' ? 'true' : undefined}>IT</a>
+        <a href={langPath('it', currentPage)} hreflang="it" class:list={{ active: lang === 'it' }} aria-current={lang === 'it' ? 'true' : undefined}>IT</a>
         <span aria-hidden="true">/</span>
-        <a href="/en/" hreflang="en" class:list={{ active: lang === 'en' }} aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+        <a href={langPath('en', currentPage)} hreflang="en" class:list={{ active: lang === 'en' }} aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
       </div>
     </div>
   </div>
