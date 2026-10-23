@@ -1,5 +1,5 @@
 /* Service Worker — Piazza della Repubblica Firenze */
-const CACHE = 'pdr-static-v1';
+const CACHE = 'repubblicaflr-2026-10-23';
 const PRECACHE = [
   '/',
   '/en/',
@@ -41,7 +41,7 @@ self.addEventListener('fetch', (event) => {
         if (cached) return cached;
         return fetch(request).then((response) => {
           const copy = response.clone();
-          caches.open(CACHE).then((cache) => cache.put(request, copy));
+          if (response.ok) caches.open(CACHE).then((cache) => cache.put(request, copy));
           return response;
         });
       })
@@ -54,7 +54,7 @@ self.addEventListener('fetch', (event) => {
     fetch(request)
       .then((response) => {
         const copy = response.clone();
-        caches.open(CACHE).then((cache) => cache.put(request, copy));
+        if (response.ok) caches.open(CACHE).then((cache) => cache.put(request, copy));
         return response;
       })
       .catch(() =>

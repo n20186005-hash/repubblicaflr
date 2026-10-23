@@ -24,7 +24,7 @@ const {
 
 // Path "logico" della pagina (senza prefisso /en), usato per canonical e hreflang.
 const path = logicalPath(lang, Astro.url.pathname);
-const canonical = Astro.site ? new URL(path, Astro.site) : undefined;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
 const absoluteImage = Astro.site ? new URL(image, Astro.site).href : image;
 const alternate = alternates(path);
 const siteUrl = Astro.site ? Astro.site.href : siteConfig.baseUrl;
@@ -42,9 +42,9 @@ const htmlLang = lang === 'it' ? 'it' : 'en';
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex,follow" />}
     {canonical && <link rel="canonical" href={canonical.href} />}
-    <link rel="alternate" hreflang="it" href={new URL(alternate.it, Astro.site ?? siteConfig.baseUrl).href} />
-    <link rel="alternate" hreflang="en" href={new URL(alternate.en, Astro.site ?? siteConfig.baseUrl).href} />
-    <link rel="alternate" hreflang="x-default" href={new URL(alternate['x-default'], Astro.site ?? siteConfig.baseUrl).href} />
+    {!noindex && <link rel="alternate" hreflang="it" href={new URL(alternate.it, Astro.site ?? siteConfig.baseUrl).href} />}
+    {!noindex && <link rel="alternate" hreflang="en" href={new URL(alternate.en, Astro.site ?? siteConfig.baseUrl).href} />}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={new URL(alternate['x-default'], Astro.site ?? siteConfig.baseUrl).href} />}
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={ogLocale} />
     <meta property="og:site_name" content={siteConfig.siteName} />
@@ -56,7 +56,7 @@ const htmlLang = lang === 'it' ? 'it' : 'en';
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content={String(siteConfig.ogImageWidth)} />
     <meta property="og:image:height" content={String(siteConfig.ogImageHeight)} />
-    <meta property="og:image:alt" content={`${siteConfig.name} in ${siteConfig.city}`} />
+    <meta property="og:image:alt" content={lang === 'it' ? 'Giostra in Piazza della Repubblica, Firenze, 2022' : 'Carousel in Piazza della Repubblica, Florence, 2022'} />
     {lang === 'it'
       ? <meta property="og:locale:alternate" content="en_US" />
       : <meta property="og:locale:alternate" content="it_IT" />}
@@ -64,14 +64,13 @@ const htmlLang = lang === 'it' ? 'it' : 'en';
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={absoluteImage} />
-    <meta name="twitter:image:alt" content={`${siteConfig.name} in ${siteConfig.city}`} />
+    <meta name="twitter:image:alt" content={lang === 'it' ? 'Giostra in Piazza della Repubblica, Firenze, 2022' : 'Carousel in Piazza della Repubblica, Florence, 2022'} />
     <meta name="theme-color" content="#6d1d2d" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
     <link rel="preconnect" href="https://maps.googleapis.com" crossorigin />
     <Analytics />
     <slot name="head" />

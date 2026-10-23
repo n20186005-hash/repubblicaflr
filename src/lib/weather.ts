@@ -4,8 +4,8 @@
 // esposti dettagli tecnici sul servizio dati.
 import type { Lang } from '../i18n/ui';
 
-export const LAT = 43.77151;
-export const LON = 11.25402;
+export const LAT = 43.7714263;
+export const LON = 11.254019;
 
 // Costruisce l'URL della forecast di Open-Meteo (corrente + 7 giorni).
 export function buildForecastUrl(): string {
@@ -13,11 +13,11 @@ export function buildForecastUrl(): string {
     latitude: String(LAT),
     longitude: String(LON),
     current:
-      'temperature_2m,relative_humidity_2m,apparent_temperature,precipitation_probability,weather_code,wind_speed_10m',
+      'temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m',
     daily:
       'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,uv_index_max',
     wind_speed_unit: 'kmh',
-    timezone: 'auto',
+    timezone: 'Europe/Rome',
     forecast_days: '7'
   });
   return `https://api.open-meteo.com/v1/forecast?${params.toString()}`;
@@ -131,7 +131,7 @@ export function buildAdvice(d: WeatherData, lang: Lang): Advice {
   const isRain = [61, 63, 65, 66, 67, 80, 81, 82].includes(code);
   const isHeavyRain = [65, 66, 67, 82].includes(code);
   const isStorm = code >= 95;
-  const isSnow = code >= 71 && code <= 86;
+  const isSnow = [71, 73, 75, 77, 85, 86].includes(code);
   const isFog = code === 45 || code === 48;
   const wind = beaufort(cur.windKmh);
   const diff = tMax - tMin;
@@ -275,6 +275,11 @@ export function buildAdvice(d: WeatherData, lang: Lang): Advice {
 function parse(json: any): WeatherData {
   const c = json.current;
   const d = json.daily;
+  const finite = (v: unknown) => typeof v === 'number' && Number.isFinite(v);
+  if (!c || !['temperature_2m','apparent_temperature','relative_humidity_2m','weather_code','wind_speed_10m'].every(k => finite(c[k])) || typeof c.time !== 'string' || !/^\d{4}-\d{2}-\d{2}T/.test(c.time) || !d || !Array.isArray(d.time) || d.time.length !== 7 || !d.time.every((v: unknown) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)) || !['weather_code','temperature_2m_max','temperature_2m_min','precipitation_probability_max','wind_speed_10m_max','uv_index_max'].every(k => Array.isArray(d[k]) && d[k].length === 7 && d[k].every(finite))) throw new Error('Weather data unavailable');
+  const within = (v: number, low: number, high: number) => v >= low && v <= high;
+  const codes = new Set([0,1,2,3,45,48,51,53,55,56,57,61,63,65,66,67,71,73,75,77,80,81,82,85,86,95,96,99]);
+  if (!within(c.temperature_2m,-100,65) || !within(c.apparent_temperature,-120,80) || !within(c.relative_humidity_2m,0,100) || !within(c.wind_speed_10m,0,500) || !codes.has(c.weather_code) || !d.time.every((_: string,i: number) => codes.has(d.weather_code[i]) && within(d.temperature_2m_min[i],-100,65) && within(d.temperature_2m_max[i],-100,65) && d.temperature_2m_min[i] <= d.temperature_2m_max[i] && within(d.precipitation_probability_max[i],0,100) && within(d.wind_speed_10m_max[i],0,500) && within(d.uv_index_max[i],0,50))) throw new Error('Weather values unavailable');
   const days: DayForecast[] = [];
   const n = Math.min(d.time.length, 7);
   for (let i = 0; i < n; i++) {
@@ -293,12 +298,12 @@ function parse(json: any): WeatherData {
       temperature: c.temperature_2m,
       apparent: c.apparent_temperature,
       humidity: c.relative_humidity_2m,
-      precipProb: c.precipitation_probability ?? 0,
+      precipProb: d.precipitation_probability_max[0],
       code: c.weather_code,
       windKmh: c.wind_speed_10m
     },
     days,
-    updatedAt: new Date().toISOString()
+    updatedAt: c.time
   };
 }
 
@@ -307,36 +312,23 @@ const memory = new Map<string, { data: WeatherData; ts: number }>();
 const TTL_MS = 10 * 60 * 1000;
 
 export async function getWeather(): Promise<WeatherData> {
-  const url = buildForecastUrl();
-  const now = Date.now();
+  const url = buildForecastUrl(), now = Date.now();
   const cached = memory.get(url);
   if (cached && now - cached.ts < TTL_MS) return cached.data;
-
-  const cacheAndReturn = (data: WeatherData): WeatherData => {
-    memory.set(url, { data, ts: now });
-    return data;
-  };
-
-  if (typeof caches !== 'undefined') {
-    try {
-      const cache = caches.default;
-      const req = new Request(url);
-      const hit = await cache.match(req).catch(() => undefined);
-      if (hit && hit.ok) {
-        return cacheAndReturn(parse(await hit.json()));
-      }
-      const res = await fetch(req, { signal: AbortSignal.timeout(8000) });
-      const cloned = res.clone();
-      const data = parse(await res.json());
-      const headers = new Headers(cloned.headers);
-      headers.set('Cache-Control', 'public, max-age=600');
-      cache.put(req, new Response(cloned.body, { status: cloned.status, headers })).catch(() => {});
-      return cacheAndReturn(data);
-    } catch {
-      // prosegue con fallback diretto
+  let edgeCache: Cache | undefined;
+  const request = new Request(url);
+  try {
+    if (typeof caches !== 'undefined') {
+      const cache = (caches as CacheStorage & {default: Cache}).default;
+      edgeCache = cache;
+      const hit = await cache.match(request);
+      if (hit?.ok) { const data = parse(await hit.json()); memory.set(url, {data, ts:now}); return data; }
     }
-  }
-
-  const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
-  return cacheAndReturn(parse(await res.json()));
+  } catch { /* Invalid or unavailable cache is not a successful forecast. */ }
+  const response = await fetch(request, {signal: AbortSignal.timeout(4500)});
+  if (!response.ok) throw new Error('Weather upstream unavailable');
+  const raw = await response.json(), data = parse(raw);
+  memory.set(url, {data, ts:now});
+  if (edgeCache) { const headers = new Headers({'Content-Type':'application/json','Cache-Control':'public, max-age=600'}); edgeCache.put(request,new Response(JSON.stringify(raw),{headers})).catch(() => {}); }
+  return data;
 }

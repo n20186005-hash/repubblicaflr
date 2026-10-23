@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-export const prerender = true;
+export const prerender = false;
+Astro.response.status = 404;
 ---
-<BaseLayout title="Pagina non trovata | Piazza della Repubblica Firenze" description="Pagina non trovata." noindex={true}>
+<BaseLayout title="Pagina non trovata | Piazza della Repubblica Firenze" description="La pagina richiesta non è disponibile. Torna alla guida indipendente di Piazza della Repubblica a Firenze." noindex={true}>
   <main class="legal-main">
     <div class="legal-shell">
       <div class="eyebrow">Errore 404</div>

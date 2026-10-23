@@ -2,9 +2,9 @@ import type { LangPack } from './ui';
 
 export const en: LangPack = {
   content: {
-    metaTitle: 'Piazza della Repubblica Florence — how to get there, map & what to see',
+    metaTitle: "Piazza della Repubblica, Florence | Map & visitor guide",
     metaDescription:
-      'Piazza della Repubblica in Florence: free, open 24/7, in the city centre. Find how to get there (train, ZTL, map), its history, the carousel and nearby sights.',
+      "Find Piazza della Repubblica in Florence: map and directions, the Arcone and Column of Abundance, free public-square access and practical visit checks.",
     hero: {
       eyebrow: 'Florence · Historic centre · Tuscany',
       titleLine1: 'Piazza della',
@@ -14,7 +14,7 @@ export const en: LangPack = {
       ctaMap: 'Open in Google Maps ↗',
       ctaDirections: 'How to get there ↓',
       caption:
-        'Real photograph · local copy in the project · credit in the details at the bottom of the page'
+        "Chabe01 · 31 Aug 2022 · CC BY-SA 4.0 · resized/cropped historical photograph; linked credit below."
     },
     breadcrumb: {
       label: 'Breadcrumb',
@@ -24,7 +24,7 @@ export const en: LangPack = {
       { label: 'Access', value: 'Free, public space' },
       { label: 'Suggested time', value: 'About 20–45 minutes' },
       { label: 'Address', value: '50123 Florence FI' },
-      { label: 'Coordinates', value: '43.77151, 11.25402' }
+      { label: 'Coordinates', value: "43.7714263, 11.254019" }
     ],
     intro: {
       eyebrow: 'The square beneath the square',
@@ -70,12 +70,12 @@ export const en: LangPack = {
         {
           tag: 'Documented history',
           title: 'The Column of Abundance',
-          text: 'In 1431 the Signoria had a column raised at the centre of the Old Market as a sign of the grain market and of civic renewal: it was crowned by a statue of Dovizia, Abundance, attributed to Donatello. The original is lost; the one visible today is a later copy.'
+          text: "The city tourism source identifies the Column of Abundance with the meeting point of the Roman cardo and decumanus, where the forum and later the Old Market stood. Read it as a marker of the square’s layered urban history."
         },
         {
           tag: 'Documented history',
           title: 'The inscription of the Arcone',
-          text: 'On the Arcone towards via Roma is carved the motto «L’antico centro della città, da secolare squallore, a nuova vita restituito» (1895): a phrase that tells, from the viewpoint of its own era, the meaning of the great demolitions of the Risanamento.'
+          text: "The Arcone belongs to the monumental portico attributed by FeelFlorence to Vincenzo Micheli in 1895. The celebratory inscription reflects the nineteenth-century redevelopment, which also demolished the older urban fabric."
         },
         {
           tag: 'Documented history',
@@ -85,7 +85,7 @@ export const en: LangPack = {
         {
           tag: 'Documented history',
           title: 'The “sventramento” and the controversy',
-          text: 'The demolitions of 1885–1895 erased streets, tower-houses, workshops, the ghetto and the old market to create the present square. The project was fiercely debated: many saw in the new square the loss of the medieval soul of the city.'
+          text: "FeelFlorence describes the nineteenth-century demolition of the older district, including the Old Market, medieval towers and Jewish ghetto. The present square records that major transformation rather than an unchanged medieval setting."
         },
         {
           tag: 'Popular tradition',
@@ -96,64 +96,13 @@ export const en: LangPack = {
     },
     distinzione: {
       eyebrow: 'One name, many squares',
-      title: ['Not only Florence:', 'a shared name.'],
-      lead: '"Piazza della Repubblica" is a common name in Italy and beyond: it celebrates the republican form of the state, but says nothing about what a square actually looks like. Shape, history and character change from city to city. Here is why the one in Florence should not be confused with the others.',
-      cards: [
-        {
-          tag: 'Rome',
-          title: 'The exedra of the Baths of Diocletian',
-          facts: [
-            'It stands on the great semicircular exedra of the Baths of Diocletian, and for this reason was originally called "Piazza dell’Esedra".',
-            'It was dedicated to the Republic in 1953, by a resolution of the Municipality of Rome.',
-            'Its centre holds the Fontana delle Naiadi, with the bronze sculptures by Mario Rutelli.',
-            'Its sides are framed by the neoclassical porticos designed by Gaetano Koch at the end of the 19th century.',
-            'Behind it lie the basilica of Santa Maria degli Angeli and the National Roman Museum.'
-          ],
-          mapLink: 'https://www.google.com/maps?q=Piazza+della+Repubblica,+Roma'
-        },
-        {
-          tag: 'Paris',
-          title: 'Place de la République, the square of the Third Republic',
-          facts: [
-            'It was created in 1855 as "Place du Château-d’Eau" and named after the Republic in 1879.',
-            'With 3.4 hectares it is one of the largest squares in Paris, at the border between the 3rd, 10th and 11th arrondissements.',
-            'In the centre stands the Monument to the Republic (1883), crowned by the statue of Marianne.',
-            'The monument’s base carries the statues of the main cities of France.',
-            'It has always been a place for public demonstrations and national commemorations.'
-          ],
-          mapLink: 'https://www.google.com/maps?q=Place+de+la+R%C3%A9publique,+Paris'
-        }
-      ],
+      title: ["Check the city,","then start your route."],
+      lead: "This page concerns the public square in Florence. A search for Piazza della Repubblica can return other cities or paid venues; verify Florence and the place point below.",
+      cards: [{"tag":"Florence destination","title":"The place covered here","facts":["Piazza della Repubblica, 50123 Firenze FI, Italia","43.7714263, 11.254019","Use the Florence map link, not a similarly named square."],"mapLink":"https://maps.app.goo.gl/9ppZiqiEpGnTebRTA"},{"tag":"Separate services","title":"Square, carousel and venues","facts":["The general public square is listed as free to visit.","No opening schedule was displayed in the checked listing.","Carousel, cafés, tours and museums have their own arrangements."],"mapLink":"https://maps.app.goo.gl/9ppZiqiEpGnTebRTA"}],
       mapCta: 'See on the map',
-      listTitle: 'In Italy: other squares with the same name',
-      others: [
-        {
-          city: 'Milan',
-          place: 'A large transit square north of the historic centre, on the ring road, between the Central Station and the Isola district.',
-          mapLink: 'https://www.google.com/maps?q=Piazza+della+Repubblica,+Milano'
-        },
-        {
-          city: 'Bologna',
-          place: 'It opens right in front of the central railway station: for those arriving by train, it is the gateway to the city.',
-          mapLink: 'https://www.google.com/maps?q=Piazza+della+Repubblica,+Bologna'
-        },
-        {
-          city: 'Perugia',
-          place: 'In the heart of the historic centre, linked to Corso Vannucci, a short walk from the Palazzo dei Priori.',
-          mapLink: 'https://www.google.com/maps?q=Piazza+della+Repubblica,+Perugia'
-        },
-        {
-          city: 'Messina',
-          place: 'A wide square near the central station, on the coast of the Strait of Messina.',
-          mapLink: 'https://www.google.com/maps?q=Piazza+della+Repubblica,+Messina'
-        },
-        {
-          city: 'Catania',
-          place: 'An urban square in Catania, the Sicilian city facing the sea at the foot of Mount Etna.',
-          mapLink: 'https://www.google.com/maps?q=Piazza+della+Repubblica,+Catania'
-        }
-      ],
-      note: 'The Florence square stands out for a unique origin: it occupies the site of the <strong>Roman forum</strong> and the <strong>Old Market</strong>, and the <strong>Colonna dell’Abbondanza</strong> keeps their memory alive. After the demolitions of the Risanamento (1885–1895) it became the "new" square of the centre and, with the birth of the Italian Republic, took the name now shared with other cities. No other Italian "Piazza della Repubblica" carries two thousand years of urban stratification behind it: it is both the city’s living room and the memory of its ancient core.'
+      listTitle: "Before navigating: check Florence",
+      others: [],
+      note: "This guide covers <strong>Florence, Tuscany</strong>. For directions use Piazza della Repubblica, 50123 Firenze and the map linked here. Other cities have similarly named squares; check the destination city before starting a route."
     },
     photo: {
       eyebrow: 'Signs to observe',
@@ -162,9 +111,9 @@ export const en: LangPack = {
       photos: [
         {
           src: '/images/piazza-repubblica-arch.jpg',
-          alt: 'The monumental Arcone arch of Piazza della Repubblica in Florence',
+          alt: 'Sculpted winged figure on the Arcone in Piazza della Repubblica, Florence',
           caption:
-            'The monumental Arcone, the scenic entrance towards the western side of the square.'
+            "A cropped detail of the winged sculpture on the Arcone, photographed in 2016."
         },
         {
           src: '/images/piazza-repubblica-carousel.jpg',
@@ -216,16 +165,16 @@ export const en: LangPack = {
           text: 'From the station forecourt enter the historic centre and head towards the Duomo area; via Roma leads directly onto the north side of the square. It is a central walk, easy to combine with the rest of your visit.'
         },
         {
-          title: 'From the airport by tram line T2',
-          text: 'Florence airport Amerigo Vespucci (FLR) is about 8 km from the centre. Tram line T2 connects the terminal to Florence S.M.N. station in about 20 minutes; from there the square is a 10-minute walk along the pedestrian axis of via Roma. Timetables and frequencies are on the official <a href="https://www.gestramvia.it/" target="_blank" rel="noopener noreferrer">Florence tram website ↗</a>.'
+          title: "From Florence airport",
+          text: "Check the current airport and tram operator information for a suitable connection to central Florence, then plan the final walk to the square. Verify the stop, ticket and timetable before travelling."
         },
         {
           title: 'By taxi from the airport or the station',
-          text: 'Taxis licensed by the City of Florence are available at the airport and station ranks. A fixed official fare applies to the airport–city centre transfer; the journey takes about 20 minutes. Always check fares and authorised ranks on official sources, for example the <a href="https://www.aeroporto.firenze.it/" target="_blank" rel="noopener noreferrer">Florence airport website ↗</a>.'
+          text: "Use an authorised taxi rank and confirm the destination, applicable fare and permitted drop-off point before boarding. Travel time varies with traffic; this guide does not guarantee a fare or duration."
         },
         {
           title: 'City bus',
-          text: 'Urban line C2 serves a stop named “Piazza della Repubblica”. Routes and stops can change: check before you leave the official <a href="https://www.at-bus.it/it/linee-e-orari/firenze-urbano/c2" target="_blank" rel="noopener noreferrer">Autolinee Toscane ↗</a> website.'
+          text: "Use the transport operator’s current journey planner for your starting point and travel date. Confirm the stop and final walk; this guide does not guarantee a particular bus route."
         },
         {
           title: 'From the Duomo',
@@ -237,7 +186,7 @@ export const en: LangPack = {
         },
         {
           title: 'From Pisa airport (PSA)',
-          text: 'Arriving at Galileo Galilei airport in Pisa (about 80 km away), reach Florence S.M.N. by PisaMover and regional train in about an hour and a half; then continue on foot or by bus. Routes and timetables are on the official <a href="https://www.pisa-airport.com/" target="_blank" rel="noopener noreferrer">Pisa airport website ↗</a>.'
+          text: "Check current connections from Pisa airport to Florence using the airport and rail operators, then confirm your final route to the square. No transfer time is guaranteed here."
         }
       ]
     },
@@ -245,12 +194,12 @@ export const en: LangPack = {
       eyebrow: 'Services and comfort nearby',
       title: ['Services & comfort around', 'Piazza della Repubblica.'],
       lead: 'This guide is independent and does not list the names of commercial venues: here you will find the types of services available in the area and what to expect, with a reminder to check hours, availability and prices on the spot.',
-      note: 'No business is mentioned by name: references concern service categories only, in line with the non-commercial nature of the project.',
+      note: "These are checks to make before relying on a service, not a verified facilities inventory.",
       items: [
         {
           tag: 'In the square',
           title: 'Public toilets',
-          text: 'Public toilet facilities are available in and around the square; opening hours and possible fees may vary. If needed, bars and restaurants in the area are the most common solution.'
+          text: "Locate a currently open toilet and check access, fees and any customer conditions before relying on it. No individual toilet facility is verified here."
         },
         {
           tag: 'On the edge of the centre',
@@ -275,31 +224,31 @@ export const en: LangPack = {
         {
           tag: 'Outside the core',
           title: 'Fuel and EV charging',
-          text: 'Fuel stations and electric vehicle charging points are mainly located along the city access routes, outside the pedestrian historic core.'
+          text: "Find a currently operating fuel or charging point before your journey and check vehicle compatibility; none is verified by this guide."
         },
         {
           tag: 'Essential services',
           title: 'Pharmacies and ATMs',
-          text: 'Pharmacies, including night-duty service, and bank ATMs are present in the centre. Before your visit, check the opening hours of the nearest pharmacy.'
+          text: "If you need a pharmacy or ATM, identify a currently operating provider and check its hours before travelling."
         },
         {
           tag: 'Connectivity',
           title: 'Wi-Fi and phone',
-          text: 'The centre offers public Wi-Fi networks and many venues provide connection to customers. Mobile data coverage is generally good across the area.'
+          text: "Check your mobile plan or ask the venue about Wi-Fi; this guide does not verify coverage or a public network."
         }
       ]
     },
     seasonal: {
       eyebrow: 'When to come',
       title: ['Four seasons,', 'four ways to visit.'],
-      lead: 'Florence has a Mediterranean climate, with hot, dry summers and mild, rainy winters. The table summarises the reference mean pattern (30-year climatology) to help you choose the period.',
+      lead: "General seasonal planning suggestions, not a measured thirty-year climate dataset. Consult the dated forecast for the actual day.",
       columns: [
         { season: 'Spring', months: 'Mar–May', weather: 'Mild and changeable, some rain.', comfort: 'Pleasant, ideal for walking.', crowd: 'Growing towards May.', tip: 'Bring a light, comfortable layer for changing skies.' },
         { season: 'Summer', months: 'Jun–Aug', weather: 'Hot and sunny, rarely rainy.', comfort: 'Hot at midday.', crowd: 'Peak visitors in July–August.', tip: 'Go early morning or at sunset; seek shade at noon.' },
         { season: 'Autumn', months: 'Sep–Nov', weather: 'Mild, with more frequent rain.', comfort: 'Very enjoyable for walks.', crowd: 'Calmer after September.', tip: 'An umbrella helps: paving can get wet.' },
         { season: 'Winter', months: 'Dec–Feb', weather: 'Cool and humid, frequent rain.', comfort: 'Cold in the early hours, often clear by day.', crowd: 'Low, except holidays.', tip: 'Warm jacket for morning and evening; mind damp steps.' }
       ],
-      note: 'Values are indicative and based on reference climatologies; daily conditions may differ. For the exact day, use the weather module at the top of this section.'
+      note: "Weather, crowds and comfort vary. These suggestions do not guarantee conditions on your visit."
     },
     itineraries: {
       eyebrow: 'How to plan the visit',
@@ -452,11 +401,11 @@ export const en: LangPack = {
         },
         {
           q: 'Is it advisable to arrive by car?',
-          a: 'The historic centre of Florence is subject to the ZTL. For those arriving by car it is generally easier to use external or interchange car parks and continue by tram, bus or on foot, first checking the updated rules of the City of Florence.'
+          a: "Check the city’s current traffic restrictions before driving into central Florence. Choose a permitted parking or drop-off point and verify the final walking route; the map point is not a vehicle entrance."
         },
         {
           q: 'Is Piazza della Repubblica open at any time of day?',
-          a: 'Yes. It is an open public space, freely accessible 24 hours a day. Events, installations or temporary works may at times change how the square can be used.'
+          a: "No opening-hours schedule was displayed in the Google Maps listing checked on 23 October 2026; the city tourism page also provides no schedule. It is a public square, but temporary restrictions, events or works can affect access. The carousel, cafés and nearby venues have separate hours."
         },
         {
           q: 'What are the main landmarks around Piazza della Repubblica?',
@@ -464,11 +413,11 @@ export const en: LangPack = {
         },
         {
           q: 'Are there public toilets, ATMs or pharmacies nearby?',
-          a: 'Yes: around the square you will find service categories such as public toilets, ATMs, pharmacies (including duty pharmacies), shops and dining. As an independent guide we do not name specific venues; for hours and prices rely on updated local information.'
+          a: "If a toilet, pharmacy or accessible facility is essential, locate a currently open provider before travelling and verify access directly. This guide does not confirm individual services or their hours."
         },
         {
           q: 'How do I set the navigator for Piazza della Repubblica?',
-          a: 'Set the destination to “Piazza della Repubblica, 50123 Florence”. The square is in the historic centre and subject to the ZTL: if driving, leave the car in peripheral car parks and continue on foot or by public transport. The coordinates are 43.77151, 11.25402 and the map is embedded in the “How to get there” section.'
+          a: 'Set the destination to “Piazza della Repubblica, 50123 Florence”. The square is in the historic centre and subject to the ZTL: if driving, leave the car in peripheral car parks and continue on foot or by public transport. The coordinates are 43.7714263, 11.254019 and the map is embedded in the “How to get there” section.'
         },
         {
           q: 'Where is the map and how do I get directions for Piazza della Repubblica?',
@@ -500,9 +449,9 @@ export const en: LangPack = {
         { label: 'Google Maps · place', href: 'https://maps.app.goo.gl/9ppZiqiEpGnTebRTA' }
       ],
       creditsHtml:
-        '<strong>Photo credits.</strong> The images are stored locally in the project and are not loaded from external photo hosts during browsing. Photographs selected from Wikimedia Commons: Chabe01 (carousel, CC BY-SA 4.0), Dimitris Kamaras (Arcone, CC BY 2.0) and Sailko (night view, CC BY-SA 3.0 / CC BY 2.5). Licences and source URLs are also listed in <code>CREDITS.md</code>. The images remain the property of their respective authors.',
+        "<strong>Photographs.</strong> Historical photographs hosted locally. The author, source, date, licence and resizing/crop notice are linked alongside each image. These photographs do not establish current openings or operation of the carousel.",
       ratingNoteHtml:
-        '<strong>Rating note.</strong> The 4.6/5 rating and the count of 27,760 reviews shown in the structured data come from the Google Maps data provided for this project; they are indicative values and may change over time.'
+        "<strong>Listing checked 23 October 2026.</strong> Google Maps showed 4.6/5 from 28,008 reviews. These are third-party values that can change, not reviews collected by this guide. The general public square has free admission; paid tours, cafés, the carousel and museums are separate. No opening-hours schedule was shown."
     }
   },
   ui: {
@@ -512,8 +461,8 @@ export const en: LangPack = {
     brandTagline: 'Florence · independent guide',
     footerTitle: 'A guide to the square that tells the story of Florence’s centre.',
     footerParagraphs: [
-      'This site is an independent, non-profit information project for visitors and is not affiliated with public bodies, official organisations or commercial operators.',
-      'The information on Piazza della Repubblica has been checked against public sources from the City of Florence, FeelFlorence — the official tourism portal of the City of Florence and the Metropolitan City — and ENIT S.p.A./Italia.it, as well as regional and mobility institutional sources. It contains no commercial recommendations.',
+      "Independent visitor guide, not the square’s operator or an official tourism office.",
+      "Historical context is checked against FeelFlorence and Visit Tuscany. The dated place-listing snapshot comes from Google Maps. Check individual venues and transport operators directly for current arrangements.",
       'Image rights: the rights and copyright of the photographs shown belong to the respective photographers and authors. The copies included in the project are used under the licences stated in the credits.'
     ],
     footerDisclaimer:

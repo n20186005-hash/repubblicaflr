@@ -13,7 +13,13 @@ const { lang, content, ui } = Astro.props;
 
 const siteUrl = Astro.site ? Astro.site.href : siteConfig.baseUrl;
 const pageUrl = new URL(Astro.url.pathname, Astro.site ?? siteConfig.baseUrl);
-const dateModified = '2026-09-01';
+const photoCredits: Record<string, {author:string;source:string;licence:string;licenceUrl:string;date:string}> = {
+ '/images/piazza-repubblica-arch.jpg':{author:'Dimitris Kamaras',source:'https://commons.wikimedia.org/wiki/File:Arco,_Piazza_della_Repubblica,_Florence_(26402001350).jpg',licence:'CC BY 2.0',licenceUrl:'https://creativecommons.org/licenses/by/2.0/',date:'2016-04-22'},
+ '/images/piazza-repubblica-carousel.jpg':{author:'Chabe01',source:'https://commons.wikimedia.org/wiki/File:Carrousel_Piazza_Repubblica_-_Florence_(IT52)_-_2022-08-31_-_1.jpg',licence:'CC BY-SA 4.0',licenceUrl:'https://creativecommons.org/licenses/by-sa/4.0/',date:'2022-08-31'},
+ '/images/piazza-repubblica-evening.jpg':{author:'Sailko',source:'https://commons.wikimedia.org/wiki/File:Piazza_della_Repubblica_di_notte.JPG',licence:'CC BY 2.5',licenceUrl:'https://creativecommons.org/licenses/by/2.5/',date:'2006-11-28'}
+};
+
+const dateModified = '2026-10-23';
 const inLanguage = lang === 'it' ? 'it-IT' : 'en-US';
 
 const descriptionForSchema =
@@ -75,22 +81,7 @@ const attractionSchema = {
     longitude: siteConfig.longitude
   },
   hasMap: siteConfig.mapsUrl,
-  openingHoursSpecification: [
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-      opens: '00:00',
-      closes: '23:59'
-    }
-  ],
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: siteConfig.rating,
-    reviewCount: siteConfig.reviewCount,
-    bestRating: '5',
-    worstRating: '1'
-  },
-  sameAs: [siteConfig.mapsUrl, ...siteConfig.officialSources.map((s) => s.href)]
+  sameAs: [siteConfig.mapsUrl]
 };
 
 const faqSchema = {
@@ -112,7 +103,6 @@ const graphSchema = {
       name: `Piazza della Repubblica Firenze — ${lang === 'it' ? 'guida indipendente' : 'independent guide'}`,
       url: siteUrl,
       logo: new URL('/icons/logo.svg', siteUrl).href,
-      sameAs: [siteConfig.mapsUrl]
     },
     {
       '@type': 'WebSite',
@@ -149,9 +139,9 @@ const graphSchema = {
 ---
 
 <Fragment slot="head">
-  <script type="application/ld+json" set:html={JSON.stringify(attractionSchema)}></script>
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
-  <script type="application/ld+json" set:html={JSON.stringify(graphSchema)}></script>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(attractionSchema)}></script>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(graphSchema)}></script>
 </Fragment>
 
 <main>
@@ -159,9 +149,9 @@ const graphSchema = {
     <img
       class="hero-photo"
       src={siteConfig.heroImage}
-      alt={`${siteConfig.name} - Main view in ${siteConfig.city}, ${siteConfig.country}`}
+      alt={lang === 'it' ? 'Giostra davanti ai palazzi di Piazza della Repubblica, Firenze, nel 2022' : 'Carousel in front of the buildings of Piazza della Repubblica, Florence, in 2022'}
       width="2000"
-      height="1333"
+      height="1300"
       decoding="async"
     />
     <div class="site-shell hero-content">
@@ -190,6 +180,7 @@ const graphSchema = {
     </div>
   </div>
 
+  <aside class="site-shell photo-attribution"><p>Chabe01 · 2022-08-31 · <a href="https://commons.wikimedia.org/wiki/File:Carrousel_Piazza_Repubblica_-_Florence_(IT52)_-_2022-08-31_-_1.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · {lang === 'it' ? 'Immagine hero ritagliata e ridimensionata, adattamento distribuito con la stessa licenza. Non è una vista dal vivo.' : 'Hero cropped and resized; adaptation distributed under the same licence. This is not a live view.'}</p></aside>
   <section id="storia" class="section">
     <div class="site-shell intro-grid">
       <div class="intro-aside">
@@ -276,7 +267,7 @@ const graphSchema = {
         {content.photo.photos.map((photo) => (
           <figure class="photo-card">
             <img src={photo.src} alt={photo.alt} loading="lazy" />
-            <figcaption class="photo-label">{photo.caption}</figcaption>
+            <figcaption class="photo-label">{photo.caption}<br/>{photoCredits[photo.src].author} · {photoCredits[photo.src].date} · <a href={photoCredits[photo.src].source}>Wikimedia Commons</a> · <a href={photoCredits[photo.src].licenceUrl}>{photoCredits[photo.src].licence}</a> · {lang === 'it' ? 'Ridimensionata e ritagliata.' : 'Resized and cropped.'}</figcaption>
           </figure>
         ))}
       </div>
@@ -521,6 +512,8 @@ const graphSchema = {
 </main>
 
 <style>
+.photo-attribution{padding-block:16px;font-size:.8rem;line-height:1.6}.photo-attribution a,.photo-label a{text-decoration:underline}.photo-label{line-height:1.5}
+
   .facts { margin:.7rem 0 1.1rem; padding-left:1.15rem; color:#5d554e; font-size:.94rem; line-height:1.7; display:grid; gap:.45rem; }
   .facts li::marker { color:var(--wine); }
   .story-card .source-link { margin-top:.1rem; }

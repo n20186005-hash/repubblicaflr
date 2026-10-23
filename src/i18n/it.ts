@@ -2,9 +2,9 @@ import type { LangPack } from './ui';
 
 export const it: LangPack = {
   content: {
-    metaTitle: 'Piazza della Repubblica Firenze — come arrivare, mappa e cosa vedere',
+    metaTitle: "Piazza della Repubblica Firenze | Mappa e guida alla visita",
     metaDescription:
-      'Piazza della Repubblica a Firenze: al centro della città, gratuita e sempre aperta. Scopri come arrivare (stazione, ZTL, mappa), la storia, la giostra e cosa vedere nei dintorni.',
+      "Piazza della Repubblica a Firenze: mappa e indicazioni, Arcone e Colonna dell’Abbondanza, accesso alla piazza pubblica e consigli pratici per la visita.",
     hero: {
       eyebrow: 'Firenze · Centro storico · Toscana',
       titleLine1: 'Piazza della',
@@ -14,7 +14,7 @@ export const it: LangPack = {
       ctaMap: 'Apri su Google Maps ↗',
       ctaDirections: 'Come arrivare ↓',
       caption:
-        'Fotografia reale · copia locale nel progetto · credito nei dettagli in fondo alla pagina'
+        "Chabe01 · 31 agosto 2022 · CC BY-SA 4.0 · fotografia storica ridimensionata/ritagliata; credito collegato qui sotto."
     },
     breadcrumb: {
       label: 'Percorso di navigazione',
@@ -24,7 +24,7 @@ export const it: LangPack = {
       { label: 'Accesso', value: 'Libero, spazio pubblico' },
       { label: 'Tempo consigliato', value: 'Circa 20–45 minuti' },
       { label: 'Indirizzo', value: '50123 Firenze FI' },
-      { label: 'Coordinate', value: '43.77151, 11.25402' }
+      { label: 'Coordinate', value: "43.7714263, 11.254019" }
     ],
     intro: {
       eyebrow: 'La piazza sotto la piazza',
@@ -70,12 +70,12 @@ export const it: LangPack = {
         {
           tag: 'Storia documentata',
           title: 'La colonna della Dovizia',
-          text: 'Nel 1431 la Signoria fece erigere una colonna al centro del Mercato Vecchio come segno del mercato del grano e della rinascita civica: era sormontata da una statua della Dovizia, l’Abbondanza, attribuita a Donatello. L’originale è andato perduto; quella visibile oggi è una copia di epoca successiva.'
+          text: "La fonte turistica comunale identifica la Colonna dell’Abbondanza con l’incontro del cardo e del decumano romani, nell’area del foro e poi del Mercato Vecchio. È un riferimento per leggere le stratificazioni urbane della piazza."
         },
         {
           tag: 'Storia documentata',
           title: 'L’iscrizione dell’Arcone',
-          text: 'Sull’Arcone verso via Roma è inciso il motto «L’antico centro della città, da secolare squallore, a nuova vita restituito» (1895): una frase che racconta, dal punto di vista dell’epoca, il senso delle grandi demolizioni del Risanamento.'
+          text: "L’Arcone fa parte del portico monumentale attribuito da FeelFlorence a Vincenzo Micheli nel 1895. L’iscrizione celebrativa riflette il Risanamento ottocentesco, che comportò anche la demolizione del tessuto urbano precedente."
         },
         {
           tag: 'Storia documentata',
@@ -85,7 +85,7 @@ export const it: LangPack = {
         {
           tag: 'Storia documentata',
           title: 'Lo «sventramento» e le polemiche',
-          text: 'Le demolizioni del 1885–1895 cancellarono strade, case-torri, botteghe, il ghetto e il vecchio mercato per creare la piazza attuale. Il progetto fu aspramente discusso: molti videro nella nuova piazza la perdita dell’anima medievale della città.'
+          text: "FeelFlorence descrive le demolizioni ottocentesche del quartiere precedente, con il Mercato Vecchio, torri medievali e ghetto ebraico. La piazza attuale testimonia quella trasformazione, non un assetto medievale rimasto immutato."
         },
         {
           tag: 'Tradizione popolare',
@@ -96,64 +96,13 @@ export const it: LangPack = {
     },
     distinzione: {
       eyebrow: 'Un nome, molte piazze',
-      title: ['Non solo Firenze:', 'un nome condiviso.'],
-      lead: '«Piazza della Repubblica» è un nome diffuso in Italia e nel mondo: celebra la forma repubblicana dello Stato, ma non dice nulla di come una piazza è fatta. Forma, storia e carattere cambiano da città a città. Ecco perché quella di Firenze non va confusa con le altre.',
-      cards: [
-        {
-          tag: 'Roma',
-          title: 'L’esedra delle Terme di Diocleziano',
-          facts: [
-            'Sorge sull’emiciclo delle Terme di Diocleziano e per questo si chiamava originariamente «Piazza dell’Esedra».',
-            'È stata intitolata alla Repubblica nel 1953, con una delibera del Comune di Roma.',
-            'Al centro ospita la Fontana delle Naiadi, con le sculture in bronzo di Mario Rutelli.',
-            'Ai lati si aprono i portici neoclassici progettati da Gaetano Koch alla fine dell’Ottocento.',
-            'Alle sue spalle si trovano la basilica di Santa Maria degli Angeli e il Museo Nazionale Romano.'
-          ],
-          mapLink: 'https://www.google.com/maps?q=Piazza+della+Repubblica,+Roma'
-        },
-        {
-          tag: 'Parigi',
-          title: 'Place de la République, la piazza della Terza Repubblica',
-          facts: [
-            'Nasce nel 1855 come «Place du Château-d’Eau» e viene intitolata alla Repubblica nel 1879.',
-            'Con 3,4 ettari è una delle piazze più grandi di Parigi, al confine tra i quartieri 3, 10 e 11.',
-            'Al centro sorge il Monumento alla Repubblica (1883), coronato dalla statua di Marianne.',
-            'Il basamento del monumento porta le statue delle principali città di Francia.',
-            'È da sempre luogo di manifestazioni pubbliche e commemorazioni nazionali.'
-          ],
-          mapLink: 'https://www.google.com/maps?q=Place+de+la+R%C3%A9publique,+Paris'
-        }
-      ],
+      title: ["Controlla la città,","poi avvia il percorso."],
+      lead: "Questa pagina riguarda la piazza pubblica di Firenze. Una ricerca per Piazza della Repubblica può restituire altre città o attività a pagamento; verifica Firenze e il punto indicato qui sotto.",
+      cards: [{"tag":"Destinazione Firenze","title":"Il luogo trattato qui","facts":["Piazza della Repubblica, 50123 Firenze FI, Italia","43.7714263, 11.254019","Usa il collegamento alla mappa di Firenze, non una piazza omonima."],"mapLink":"https://maps.app.goo.gl/9ppZiqiEpGnTebRTA"},{"tag":"Servizi separati","title":"Piazza, giostra e attività","facts":["La piazza pubblica generale risulta a ingresso gratuito.","La scheda verificata non mostrava un orario di apertura.","Giostra, caffè, tour e musei hanno condizioni proprie."],"mapLink":"https://maps.app.goo.gl/9ppZiqiEpGnTebRTA"}],
       mapCta: 'Vedi sulla mappa',
-      listTitle: 'In Italia: altre piazze con lo stesso nome',
-      others: [
-        {
-          city: 'Milano',
-          place: 'Grande piazza di transito a nord del centro storico, sulla circonvallazione, tra Stazione Centrale e il quartiere Isola.',
-          mapLink: 'https://www.google.com/maps?q=Piazza+della+Repubblica,+Milano'
-        },
-        {
-          city: 'Bologna',
-          place: 'Si apre proprio davanti alla stazione ferroviaria centrale: per chi arriva in treno è la porta della città.',
-          mapLink: 'https://www.google.com/maps?q=Piazza+della+Repubblica,+Bologna'
-        },
-        {
-          city: 'Perugia',
-          place: 'Nel cuore del centro storico, collegata a Corso Vannucci, a due passi dal Palazzo dei Priori.',
-          mapLink: 'https://www.google.com/maps?q=Piazza+della+Repubblica,+Perugia'
-        },
-        {
-          city: 'Messina',
-          place: 'Vasta piazza nei pressi della stazione centrale, sulla costa dello Stretto di Messina.',
-          mapLink: 'https://www.google.com/maps?q=Piazza+della+Repubblica,+Messina'
-        },
-        {
-          city: 'Catania',
-          place: 'Piazza urbana di Catania, città siciliana affacciata sul mare ai piedi dell’Etna.',
-          mapLink: 'https://www.google.com/maps?q=Piazza+della+Repubblica,+Catania'
-        }
-      ],
-      note: 'La piazza di Firenze si distingue per un’origine unica: occupa il sito del <strong>foro romano</strong> e del <strong>Mercato Vecchio</strong>, e la <strong>Colonna dell’Abbondanza</strong> ne conserva la memoria. Dopo le demolizioni del Risanamento (1885–1895) divenne la piazza «nuova» del centro e, con la nascita della Repubblica italiana, prese il nome oggi condiviso con altre città. Nessun’altra «Piazza della Repubblica» italiana ha alle spalle duemila anni di stratificazioni urbane: è insieme il salotto della città e la memoria del suo centro antico.'
+      listTitle: "Prima di navigare: verifica Firenze",
+      others: [],
+      note: "Questa guida riguarda <strong>Firenze, Toscana</strong>. Per le indicazioni usa Piazza della Repubblica, 50123 Firenze e la mappa qui collegata. Altre città hanno piazze omonime; controlla la città di destinazione prima di avviare il percorso."
     },
     photo: {
       eyebrow: 'Segni da osservare',
@@ -162,9 +111,9 @@ export const it: LangPack = {
       photos: [
         {
           src: '/images/piazza-repubblica-arch.jpg',
-          alt: 'L’Arcone monumentale di Piazza della Repubblica a Firenze',
+          alt: 'Figura alata scolpita sull’Arcone di Piazza della Repubblica a Firenze',
           caption:
-            'L’Arcone monumentale, ingresso scenografico verso il lato occidentale della piazza.'
+            "Dettaglio ritagliato della figura alata sull’Arcone, fotografata nel 2016."
         },
         {
           src: '/images/piazza-repubblica-carousel.jpg',
@@ -216,16 +165,16 @@ export const it: LangPack = {
           text: 'Dal piazzale della stazione entra nel centro storico e procedi verso l’area del Duomo; da via Roma si arriva direttamente sul lato nord della piazza. È un tragitto centrale e facilmente integrabile con il resto della visita.'
         },
         {
-          title: 'Dall’aeroporto con la tramvia T2',
-          text: 'L’aeroporto Amerigo Vespucci (FLR) dista circa 8 km dal centro. La tramvia T2 collega il terminal alla Stazione S.M.N. in circa 20 minuti; da lì la piazza si raggiunge a piedi in circa 10 minuti lungo l’asse pedonale di via Roma. Orari e frequenze sul sito ufficiale della <a href="https://www.gestramvia.it/" target="_blank" rel="noopener noreferrer">tramvia di Firenze ↗</a>.'
+          title: "Dall’aeroporto di Firenze",
+          text: "Consulta le informazioni attuali dell’aeroporto e del gestore della tramvia per un collegamento adatto verso il centro di Firenze, poi pianifica il tratto a piedi. Verifica fermata, biglietto e orario prima di partire."
         },
         {
           title: 'In taxi dall’aeroporto o dalla stazione',
-          text: 'I taxi autorizzati dal Comune di Firenze sono disponibili ai posteggi dell’aeroporto e della stazione. Per il trasferimento aeroporto–centro storico vale una tariffa fissa ufficiale; il percorso dura circa 20 minuti. Verifica sempre tariffe e posteggi autorizzati sulle fonti ufficiali, ad esempio sul <a href="https://www.aeroporto.firenze.it/" target="_blank" rel="noopener noreferrer">sito dell’aeroporto di Firenze ↗</a>.'
+          text: "Usa un posteggio taxi autorizzato e conferma destinazione, tariffa applicabile e punto di discesa consentito prima di salire. I tempi dipendono dal traffico; la guida non garantisce tariffa o durata."
         },
         {
           title: 'Autobus urbano',
-          text: 'La linea urbana C2 serve una fermata denominata “Piazza della Repubblica”. Percorsi e fermate possono variare: controlla prima di partire il sito ufficiale di <a href="https://www.at-bus.it/it/linee-e-orari/firenze-urbano/c2" target="_blank" rel="noopener noreferrer">Autolinee Toscane ↗</a>.'
+          text: "Usa il pianificatore attuale del gestore del trasporto per il punto di partenza e la data. Conferma fermata e tratto a piedi; questa guida non garantisce una linea specifica."
         },
         {
           title: 'Dal Duomo',
@@ -237,7 +186,7 @@ export const it: LangPack = {
         },
         {
           title: 'Dall’aeroporto di Pisa (PSA)',
-          text: 'Chi arriva all’aeroporto Galileo Galilei di Pisa (circa 80 km) raggiunge Firenze S.M.N. con il PisaMover e il treno regionale in circa un’ora e mezza; da lì si prosegue a piedi o in autobus. Percorsi e orari sul <a href="https://www.pisa-airport.com/" target="_blank" rel="noopener noreferrer">sito ufficiale dell’aeroporto di Pisa ↗</a>.'
+          text: "Verifica i collegamenti attuali dall’aeroporto di Pisa a Firenze presso aeroporto e operatori ferroviari, quindi conferma il percorso finale alla piazza. Qui non si garantisce un tempo di trasferimento."
         }
       ]
     },
@@ -245,12 +194,12 @@ export const it: LangPack = {
       eyebrow: 'Servizi e comfort in zona',
       title: ['Servizi e comfort intorno', 'a Piazza della Repubblica.'],
       lead: 'Questa guida è indipendente e non segnala nomi di attività commerciali: qui trovi i tipi di servizi disponibili in zona e cosa aspettarti, con un invito alla prudenza su orari, disponibilità e tariffe, sempre da verificare sul posto.',
-      note: 'Nessuna attività è citata per nome: i riferimenti riguardano esclusivamente categorie di servizio, in coerenza con la natura non commerciale del progetto.',
+      note: "Sono verifiche da fare prima di affidarsi a un servizio, non un inventario di strutture verificate.",
       items: [
         {
           tag: 'In piazza',
           title: 'Bagni pubblici',
-          text: 'Servizi igienici pubblici sono presenti in piazza e nei dintorni; orari e eventuali tariffe possono variare. In caso di necessità, bar e ristoranti della zona rappresentano la soluzione più comune.'
+          text: "Individua una toilette aperta e verifica accesso, costi ed eventuali condizioni per i clienti prima di affidarti al servizio. Non si conferma una struttura specifica."
         },
         {
           tag: 'Ai margini del centro',
@@ -275,31 +224,31 @@ export const it: LangPack = {
         {
           tag: 'Fuori dal nucleo',
           title: 'Benzina e ricarica elettrica',
-          text: 'Distributori di carburante e colonnine di ricarica per veicoli elettrici si trovano principalmente lungo gli assi di accesso alla città, fuori dal nucleo storico pedonale.'
+          text: "Individua un punto di rifornimento o ricarica funzionante prima del viaggio e verifica la compatibilità del veicolo; la guida non ne conferma uno specifico."
         },
         {
           tag: 'Servizi essenziali',
           title: 'Farmacie e bancomat',
-          text: 'Farmacie, anche con servizio di turno notturno, e sportelli bancomat sono presenti nel centro. Prima della visita verifica gli orari della farmacia più vicina.'
+          text: "Se serve una farmacia o un bancomat, individua un servizio attivo e controllane gli orari prima di partire."
         },
         {
           tag: 'Connettività',
           title: 'Wi-Fi e telefono',
-          text: 'Il centro dispone di reti Wi-Fi pubbliche e molti locali offrono connessione ai clienti. La copertura dei dati mobili è generalmente buona in tutta l’area.'
+          text: "Controlla il piano mobile o chiedi al locale informazioni sul Wi-Fi; la guida non verifica copertura o reti pubbliche."
         }
       ]
     },
     seasonal: {
       eyebrow: 'Quando venire',
       title: ['Quattro stagioni,', 'quattro modi di visitare.'],
-      lead: 'Il clima di Firenze è mediterraneo, con estati calde e secche e inverni miti e piovosi. La tabella riassume l’andamento medio di riferimento (climatologia trentennale) per orientare la scelta del periodo.',
+      lead: "Suggerimenti generali per pianificare nelle diverse stagioni, non una serie climatica misurata di trent’anni. Consulta la previsione datata per il giorno effettivo.",
       columns: [
         { season: 'Primavera', months: 'Mar–Mag', weather: 'Mite e variabile, qualche pioggia.', comfort: 'Piacevole, ideale per camminare.', crowd: 'In crescita verso maggio.', tip: 'Porta un capo leggero e comodo per il variare del cielo.' },
         { season: 'Estate', months: 'Giu–Ago', weather: 'Calda e soleggiata, raramente piovosa.', comfort: 'Caldo nelle ore centrali.', crowd: 'Picco di visitatori a luglio–agosto.', tip: 'Esci la mattina presto o al tramonto; cerca ombra a mezzogiorno.' },
         { season: 'Autunno', months: 'Set–Nov', weather: 'Mite, con piogge più frequenti.', comfort: 'Molto gradevole per le passeggiate.', crowd: 'Più calmo dopo settembre.', tip: 'Ombrello utile: il lastricato può bagnarsi.' },
         { season: 'Inverno', months: 'Dic–Feb', weather: 'Fresco e umido, piogge frequenti.', comfort: 'Freddo nelle prime ore, spesso limpido di giorno.', crowd: 'Basso, salvo le festività.', tip: 'Giacca calda per mattina e sera; attenzione alle scalinate umide.' }
       ],
-      note: 'I valori sono indicativi e derivati da climatologie di riferimento; le condizioni giornaliere possono discostarsi. Per la giornata esatta consulta il modulo meteo in cima a questa sezione.'
+      note: "Meteo, affollamento e comfort variano. Questi suggerimenti non garantiscono le condizioni della visita."
     },
     itineraries: {
       eyebrow: 'Come organizzare la visita',
@@ -452,11 +401,11 @@ export const it: LangPack = {
         },
         {
           q: 'È consigliabile arrivare in auto?',
-          a: 'Il centro storico di Firenze è interessato dalla ZTL. Per chi arriva in auto è generalmente più semplice usare parcheggi esterni o di interscambio e proseguire con tram, autobus o a piedi, controllando prima le regole aggiornate del Comune di Firenze.'
+          a: "Verifica le restrizioni alla circolazione attuali prima di guidare nel centro di Firenze. Scegli un parcheggio o punto di discesa consentito e controlla il percorso pedonale finale; il punto sulla mappa non è un ingresso per veicoli."
         },
         {
           q: 'Piazza della Repubblica è aperta in ogni momento della giornata?',
-          a: 'Sì. È uno spazio pubblico all’aperto, accessibile liberamente 24 ore su 24. Eventi, allestimenti o lavori temporanei possono in alcuni periodi modificare la fruibilità della piazza.'
+          a: "La scheda Google Maps verificata il 23 ottobre 2026 non mostrava un orario di apertura; anche la pagina turistica comunale non indica un orario. È una piazza pubblica, ma restrizioni temporanee, eventi o lavori possono influire sull’accesso. Giostra, caffè e altri luoghi hanno orari separati."
         },
         {
           q: 'Quali sono i principali luoghi di interesse intorno a Piazza della Repubblica?',
@@ -464,11 +413,11 @@ export const it: LangPack = {
         },
         {
           q: 'Ci sono bagni pubblici, bancomat o farmacie nelle vicinanze?',
-          a: 'Sì: nei dintorni sono disponibili categorie di servizio come bagni pubblici, bancomat, farmacie (anche di turno), negozi e ristorazione. Come guida indipendente non segnaliamo nomi di attività; per orari e tariffe affidati alle informazioni locali aggiornate.'
+          a: "Se una toilette, farmacia o struttura accessibile è essenziale, individua un servizio aperto prima di partire e verifica direttamente l’accesso. Questa guida non conferma singoli servizi né i loro orari."
         },
         {
           q: 'Come si imposta il navigatore per Piazza della Repubblica?',
-          a: 'Imposta come destinazione «Piazza della Repubblica, 50123 Firenze». La piazza è nel centro storico e soggetta a ZTL: chi guida conviene lasciare l’auto nei parcheggi periferici e proseguire a piedi o con i mezzi. Le coordinate sono 43.77151, 11.25402 e la mappa è integrata nella sezione «Come arrivare».'
+          a: 'Imposta come destinazione «Piazza della Repubblica, 50123 Firenze». La piazza è nel centro storico e soggetta a ZTL: chi guida conviene lasciare l’auto nei parcheggi periferici e proseguire a piedi o con i mezzi. Le coordinate sono 43.7714263, 11.254019 e la mappa è integrata nella sezione «Come arrivare».'
         },
         {
           q: 'Dov’è la mappa e quali sono le indicazioni per Piazza della Repubblica?',
@@ -500,9 +449,9 @@ export const it: LangPack = {
         { label: 'Google Maps · luogo', href: 'https://maps.app.goo.gl/9ppZiqiEpGnTebRTA' }
       ],
       creditsHtml:
-        '<strong>Crediti fotografici.</strong> Le immagini sono memorizzate localmente nel progetto e non vengono caricate da host fotografici esterni durante la visita. Fotografie selezionate da Wikimedia Commons: Chabe01 (giostra, CC BY-SA 4.0), Dimitris Kamaras (Arcone, CC BY 2.0) e Sailko (notturna, CC BY-SA 3.0 / CC BY 2.5). Licenze e URL sorgente sono riportati anche in <code>CREDITS.md</code>. Le immagini rimangono di proprietà dei rispettivi autori.',
+        "<strong>Fotografie.</strong> Fotografie storiche ospitate localmente. Autore, fonte, data, licenza e nota su ridimensionamento/ritaglio sono collegati accanto a ogni immagine. Le immagini non attestano aperture attuali o funzionamento della giostra.",
       ratingNoteHtml:
-        '<strong>Nota sulla valutazione.</strong> La valutazione 4,6/5 e il conteggio di 27.760 recensioni riportati nei dati strutturati derivano dai dati Google Maps forniti per questo progetto; sono valori indicativi e possono cambiare nel tempo.'
+        "<strong>Scheda verificata il 23 ottobre 2026.</strong> Google Maps indicava 4,6/5 su 28.008 recensioni. Sono valori di terzi variabili, non recensioni raccolte da questa guida. L’accesso generale alla piazza pubblica è gratuito; tour, caffè, giostra e musei sono separati. Non era mostrato un orario di apertura."
     }
   },
   ui: {
@@ -512,8 +461,8 @@ export const it: LangPack = {
     brandTagline: 'Firenze · guida indipendente',
     footerTitle: 'Una guida alla piazza che racconta il centro di Firenze.',
     footerParagraphs: [
-      'Questo sito è un progetto indipendente e senza scopo di lucro di informazione per i visitatori e non è affiliato a enti pubblici, organizzazioni ufficiali o operatori commerciali.',
-      'Le informazioni su Piazza della Repubblica sono state confrontate con fonti pubbliche del Comune di Firenze, di FeelFlorence — portale ufficiale del turismo del Comune di Firenze e della Città Metropolitana — e di ENIT S.p.A./Italia.it, oltre a fonti istituzionali regionali e di mobilità. Non contengono raccomandazioni commerciali.',
+      "Guida indipendente per i visitatori, non il gestore della piazza né un ufficio turistico ufficiale.",
+      "Il contesto storico è confrontato con FeelFlorence e Visit Tuscany. La scheda del luogo è una rilevazione datata di Google Maps. Verifica direttamente le condizioni attuali presso luoghi e operatori di trasporto.",
       'Diritti delle immagini: i diritti e il copyright delle fotografie mostrate appartengono ai rispettivi fotografi e autori. Le copie incluse nel progetto sono utilizzate secondo le licenze indicate nei crediti.'
     ],
     footerDisclaimer:

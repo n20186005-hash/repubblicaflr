@@ -5,8 +5,7 @@ export const DOMAIN = 'repubblicaflr.com';
 export const BASE_URL = `https://${DOMAIN}`;
 
 // Google Maps embed (src) fornito dal progetto; i parametri di lingua vengono adattati a it/en.
-const MAPS_EMBED_BASE =
-  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5242362.9288560515!2d8.024186646493721!3d43.82865865292944!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x132a54019502f1db%3A0xdde56095f8051043!2zUGlhenphIGRlbGxhIFJlcHViYmxpY2E!5e1!3m2!1szh-CN!2s!4v1788188903306!5m2!1szh-CN!2s';
+const MAPS_EMBED_BASE = 'https://www.google.com/maps?q=43.7714263,11.254019&output=embed&hl=LANG';
 
 export const siteConfig = {
   domain: DOMAIN,
@@ -25,17 +24,17 @@ export const siteConfig = {
   countryCode: 'IT',
   postalCode: '50123',
   streetAddress: 'Piazza della Repubblica',
-  latitude: 43.77151,
-  longitude: 11.25402,
+  latitude: 43.7714263,
+  longitude: 11.254019,
   plusCode: 'Q7C3+HJ',
 
   // Valutazione Google Maps fornita per questo progetto (valori indicativi)
   rating: '4.6',
-  reviewCount: '27760',
+  reviewCount: '28008',
 
   // Mappe
   mapsUrl: 'https://maps.app.goo.gl/9ppZiqiEpGnTebRTA',
-  mapsEmbedSrc: (lang: 'it' | 'en') => MAPS_EMBED_BASE.replace(/zh-CN/g, lang),
+  mapsEmbedSrc: (lang: 'it' | 'en') => MAPS_EMBED_BASE.replace('LANG', lang),
 
   // Portale turistico ufficiale (FeelFlorence è il portale ufficiale del turismo del Comune di Firenze)
   govtTourismUrl: 'https://www.feelflorence.it/',

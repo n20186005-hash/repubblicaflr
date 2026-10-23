@@ -9,7 +9,7 @@ const site = 'https://repubblicaflr.com';
 export default defineConfig({
   site,
   output: 'server',
-  adapter: cloudflare({ imageService: 'compile', session: false }),
+  adapter: cloudflare({ configPath: './wrangler.jsonc', imageService: 'compile', session: false }),
   trailingSlash: 'always',
   i18n: {
     defaultLocale: 'it',
@@ -18,6 +18,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
+      customPages: ['/', '/en/', '/privacy/', '/en/privacy/', '/termini/', '/en/termini/', '/cookie/', '/en/cookie/'].map(p => new URL(p, site).href),
       // Esclude la pagina 404 (già marcata noindex) dalla sitemap generata.
       filter: (page) => !page.includes('/404/')
     })

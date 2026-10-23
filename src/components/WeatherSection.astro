@@ -41,10 +41,7 @@ let advice: ReturnType<typeof buildAdvice> | null = null;
 let updatedLabel = '';
 if (data) {
   advice = buildAdvice(data, lang);
-  const u = new Date(data.updatedAt);
-  updatedLabel = it
-    ? `Aggiornato alle ${u.toLocaleString('it-IT', { hour: '2-digit', minute: '2-digit' })}`
-    : `Updated at ${u.toLocaleString('en-US', { hour: '2-digit', minute: '2-digit' })}`;
+  updatedLabel = (it ? 'Dati Open-Meteo (Europe/Rome): ' : 'Open-Meteo data (Europe/Rome): ') + data.updatedAt;
 }
 ---
 
