@@ -13,7 +13,7 @@ const { lang = 'it' } = Astro.props;
 const pack = lang === 'it' ? it : en;
 const nav = pack.ui.nav;
 const logicalPage = logicalPath(lang, Astro.url.pathname);
-const currentPage = ['/', '/privacy/', '/termini/', '/cookie/'].includes(logicalPage) ? logicalPage : '/';
+const currentPage = logicalPage;
 const anchors = {
   storia: '#storia',
   distinzione: '#distinzione',

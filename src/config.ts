@@ -30,7 +30,7 @@ export const siteConfig = {
 
   // Valutazione Google Maps fornita per questo progetto (valori indicativi)
   rating: '4.6',
-  reviewCount: '28008',
+  reviewCount: '28056',
 
   // Mappe
   mapsUrl: 'https://maps.app.goo.gl/9ppZiqiEpGnTebRTA',

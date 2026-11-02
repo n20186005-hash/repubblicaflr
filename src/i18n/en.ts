@@ -2,9 +2,9 @@ import type { LangPack } from './ui';
 
 export const en: LangPack = {
   content: {
-    metaTitle: "Piazza della Repubblica, Florence | Map & visitor guide",
+    metaTitle: "Piazza della Repubblica Florence: Map, Directions & Sights",
     metaDescription:
-      "Find Piazza della Repubblica in Florence: map and directions, the Arcone and Column of Abundance, free public-square access and practical visit checks.",
+      "Visit Piazza della Repubblica in Florence: find directions, historic cafés, the carousel, nearby attractions and practical walking itineraries.",
     hero: {
       eyebrow: 'Florence · Historic centre · Tuscany',
       titleLine1: 'Piazza della',
@@ -193,7 +193,7 @@ export const en: LangPack = {
     servizi: {
       eyebrow: 'Services and comfort nearby',
       title: ['Services & comfort around', 'Piazza della Repubblica.'],
-      lead: 'This guide is independent and does not list the names of commercial venues: here you will find the types of services available in the area and what to expect, with a reminder to check hours, availability and prices on the spot.',
+      lead: 'This guide is independent: the homepage summarises useful services, while dedicated pages may mention named venues only to help visitors orient themselves, without sponsorships or commercial endorsements. Hours, availability and prices should always be checked directly.',
       note: "These are checks to make before relying on a service, not a verified facilities inventory.",
       items: [
         {
@@ -209,7 +209,7 @@ export const en: LangPack = {
         {
           tag: 'Types of venues',
           title: 'Dining',
-          text: 'The area offers bars, restaurants, trattorias, pizzerias and venues across every price range. This guide does not recommend names: choose freely among the types of venues you prefer.'
+          text: 'The area offers bars, restaurants, trattorias, pizzerias and venues across every price range. Dedicated pages compare a few notable names neutrally, but the final decision should always be verified directly.'
         },
         {
           tag: 'Types of accommodation',
@@ -324,7 +324,7 @@ export const en: LangPack = {
     sapori: {
       eyebrow: 'Flavours nearby',
       title: ['Flavours around', 'Piazza della Repubblica.'],
-      lead: 'This guide does not select commercial venues. To find your way through Florentine food, here are some traditional preparations to recognise on menus and in the markets of the centre.',
+      lead: 'This guide does not sell or book services. The dedicated pages contain neutral comparisons of historic cafés and nearby stops; here you will instead find useful Florentine food references to recognise on menus and in central markets.',
       items: [
         {
           tag: 'Street tradition',
@@ -451,7 +451,7 @@ export const en: LangPack = {
       creditsHtml:
         "<strong>Photographs.</strong> Historical photographs hosted locally. The author, source, date, licence and resizing/crop notice are linked alongside each image. These photographs do not establish current openings or operation of the carousel.",
       ratingNoteHtml:
-        "<strong>Listing checked 23 October 2026.</strong> Google Maps showed 4.6/5 from 28,008 reviews. These are third-party values that can change, not reviews collected by this guide. The general public square has free admission; paid tours, cafés, the carousel and museums are separate. No opening-hours schedule was shown."
+        "<strong>Listing checked 2 November 2026.</strong> Google Maps showed 4.6/5 from 28,056 reviews. These are third-party values that can change, not reviews collected by this guide. The general public square has free admission; paid tours, cafés, the carousel and museums are separate. No opening-hours schedule was shown."
     }
   },
   ui: {
@@ -466,7 +466,7 @@ export const en: LangPack = {
       'Image rights: the rights and copyright of the photographs shown belong to the respective photographers and authors. The copies included in the project are used under the licences stated in the credits.'
     ],
     footerDisclaimer:
-      '<strong>Unofficial site.</strong> Always check the institutional channels for any changes to mobility, access, events and services.',
+      '<strong>Independent, unofficial site.</strong> Any venues mentioned are selected for location, historical context or visitor usefulness and do not imply sponsorship; always check institutional channels for changes to mobility, access, events and services.',
     footerBottomLeft:
       '© 2026 Independent guide to Piazza della Repubblica, Florence. All rights reserved on original content.',
     footerBottomRight: 'Historic centre · Florence · Tuscany · Italy',

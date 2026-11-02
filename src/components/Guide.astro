@@ -50,6 +50,37 @@ const lbl = lang === 'it'
       byDuration: 'Itineraries by duration'
     };
 
+const pageBreadcrumb = [
+  { name: lang === 'it' ? 'Home' : 'Home', href: lang === 'it' ? '/' : '/en/' },
+  { name: 'Piazza della Repubblica', href: pageUrl.pathname }
+];
+
+const guideHub = lang === 'it'
+  ? {
+      eyebrow: 'Pagine guida',
+      title: ['Apri le sezioni più', 'utili per la visita.'],
+      lead: 'La homepage resta il punto d’ingresso. Le pagine guida raccolgono le domande più cercate su mappa, storia, caffè storici, dintorni e itinerari.',
+      links: [
+        { tag: 'P0 mappa', title: 'Come arrivare', text: 'Mappa, indirizzo, coordinate e indicazioni da stazione, Duomo e mezzi.', href: '/come-arrivare/' },
+        { tag: 'Storia', title: 'Storia della piazza', text: 'Foro romano, Mercato Vecchio e Risanamento ottocentesco.', href: '/storia/' },
+        { tag: 'Caffè', title: 'Caffè storici', text: 'Confronto neutrale tra Gilli, Paszkowski e Giubbe Rosse.', href: '/caffe-storici/' },
+        { tag: 'Dintorni', title: 'Luoghi vicini', text: 'Duomo, Signoria, Palazzo Strozzi e altre tappe a piedi.', href: '/dintorni/' },
+        { tag: 'Itinerari', title: 'Itinerari', text: 'Percorsi da 30 minuti, mezza giornata e passeggiata serale.', href: '/itinerari/' }
+      ]
+    }
+  : {
+      eyebrow: 'Guide pages',
+      title: ['Open the pages most', 'useful for a visit.'],
+      lead: 'The homepage stays the entry point. The guide pages collect the most searched questions about maps, history, historic cafés, nearby sights and walking itineraries.',
+      links: [
+        { tag: 'P0 map', title: 'How to get there', text: 'Map, address, coordinates and directions from the station, the Duomo and transport.', href: '/en/come-arrivare/' },
+        { tag: 'History', title: 'Square history', text: 'Roman forum, Old Market and the 19th-century rebuilding.', href: '/en/storia/' },
+        { tag: 'Cafés', title: 'Historic cafés', text: 'Neutral comparison of Gilli, Paszkowski and Giubbe Rosse.', href: '/en/caffe-storici/' },
+        { tag: 'Nearby', title: 'Nearby sights', text: 'Duomo, Signoria, Palazzo Strozzi and other stops on foot.', href: '/en/dintorni/' },
+        { tag: 'Routes', title: 'Itineraries', text: '30-minute, half-day and evening walking routes.', href: '/en/itinerari/' }
+      ]
+    };
+
 const attractionSchema = {
   '@context': 'https://schema.org',
   '@type': ['TouristAttraction', 'Place'],
@@ -127,11 +158,11 @@ const graphSchema = {
     {
       '@type': 'BreadcrumbList',
       '@id': `${pageUrl.href}#breadcrumb`,
-      itemListElement: content.breadcrumb.items.map((name, i) => ({
+      itemListElement: pageBreadcrumb.map((item, i) => ({
         '@type': 'ListItem',
         position: i + 1,
-        name,
-        ...(i === 0 ? { item: `${siteUrl}#attraction` } : {})
+        name: item.name,
+        item: new URL(item.href, siteUrl).href
       }))
     }
   ]
@@ -180,13 +211,30 @@ const graphSchema = {
     </div>
   </div>
 
+  <section class="section" style="padding-bottom:2rem">
+    <div class="site-shell">
+      <div class="eyebrow">{guideHub.eyebrow}</div>
+      <h2 class="section-title">{guideHub.title[0]}<br />{guideHub.title[1]}</h2>
+      <p class="section-lead">{guideHub.lead}</p>
+      <div class="story-grid">
+        {guideHub.links.map((item) => (
+          <a class="story-card story-card-link" href={item.href}>
+            <span class="story-tag">{item.tag}</span>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <aside class="site-shell photo-attribution"><p>Chabe01 · 2022-08-31 · <a href="https://commons.wikimedia.org/wiki/File:Carrousel_Piazza_Repubblica_-_Florence_(IT52)_-_2022-08-31_-_1.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · {lang === 'it' ? 'Immagine hero ritagliata e ridimensionata, adattamento distribuito con la stessa licenza. Non è una vista dal vivo.' : 'Hero cropped and resized; adaptation distributed under the same licence. This is not a live view.'}</p></aside>
   <section id="storia" class="section">
     <div class="site-shell intro-grid">
       <div class="intro-aside">
         <nav class="breadcrumb" aria-label={content.breadcrumb.label}>
-          {content.breadcrumb.items.map((item, i) => (
-            <span>{item}{i < content.breadcrumb.items.length - 1 && <span aria-hidden="true">→</span>}</span>
+          {pageBreadcrumb.map((item, i) => (
+            <span><a href={item.href}>{item.name}</a>{i < pageBreadcrumb.length - 1 && <span aria-hidden="true">→</span>}</span>
           ))}
         </nav>
         <div class="eyebrow">{content.intro.eyebrow}</div>
@@ -514,6 +562,10 @@ const graphSchema = {
 <style>
 .photo-attribution{padding-block:16px;font-size:.8rem;line-height:1.6}.photo-attribution a,.photo-label a{text-decoration:underline}.photo-label{line-height:1.5}
 
+  .story-card-link { display:block; text-decoration:none; }
+  .story-card-link:hover h3 { color:var(--wine); }
+  .breadcrumb a { color:inherit; text-decoration:none; }
+  .breadcrumb a:hover { text-decoration:underline; }
   .facts { margin:.7rem 0 1.1rem; padding-left:1.15rem; color:#5d554e; font-size:.94rem; line-height:1.7; display:grid; gap:.45rem; }
   .facts li::marker { color:var(--wine); }
   .story-card .source-link { margin-top:.1rem; }

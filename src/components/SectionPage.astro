@@ -1,0 +1,251 @@
+---
+import { siteConfig } from '../config';
+import type { Lang } from '../i18n/ui';
+import type { SectionPageData } from '../lib/section-pages';
+
+interface Props {
+  lang: Lang;
+  page: SectionPageData;
+}
+
+const { lang, page } = Astro.props;
+const siteUrl = Astro.site ? Astro.site.href : siteConfig.baseUrl;
+const pageUrl = new URL(Astro.url.pathname, Astro.site ?? siteConfig.baseUrl);
+const inLanguage = lang === 'it' ? 'it-IT' : 'en-US';
+const faqSchema = page.faq?.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: page.faq.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a
+        }
+      }))
+    }
+  : undefined;
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: page.breadcrumbs.map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: item.label,
+    item: new URL(item.href, Astro.site ?? siteConfig.baseUrl).href
+  }))
+};
+
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@type': page.childLinks?.length ? 'CollectionPage' : 'Article',
+  '@id': `${pageUrl.href}#webpage`,
+  url: pageUrl.href,
+  name: page.title,
+  description: page.description,
+  inLanguage,
+  isPartOf: {
+    '@type': 'WebSite',
+    '@id': `${siteUrl}#website`,
+    url: siteUrl,
+    name: siteConfig.siteName
+  },
+  about: {
+    '@type': 'TouristAttraction',
+    name: siteConfig.name,
+    url: siteConfig.baseUrl,
+    sameAs: [siteConfig.mapsUrl]
+  },
+  breadcrumb: {
+    '@id': `${pageUrl.href}#breadcrumb`
+  }
+};
+
+const sectionLabel = lang === 'it' ? 'In questa pagina' : 'On this page';
+const childLabel = lang === 'it' ? 'Pagine collegate' : 'Related pages';
+const relatedLabel = lang === 'it' ? 'Continua la visita' : 'Continue exploring';
+const faqLabel = lang === 'it' ? 'Domande frequenti' : 'Frequently asked questions';
+const sourcesLabel = lang === 'it' ? 'Fonti utili' : 'Useful sources';
+---
+
+<Fragment slot="head">
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(pageSchema)}></script>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify({ ...breadcrumbSchema, '@id': `${pageUrl.href}#breadcrumb` })}></script>
+  {faqSchema && <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>}
+</Fragment>
+
+<main class="section-page-main">
+  <section class="section-page-hero">
+    <div class="site-shell">
+      <nav class="section-breadcrumb" aria-label="Breadcrumb">
+        {page.breadcrumbs.map((item, index) => (
+          <Fragment>
+            <a href={item.href}>{item.label}</a>
+            {index < page.breadcrumbs.length - 1 && <span aria-hidden="true">/</span>}
+          </Fragment>
+        ))}
+      </nav>
+
+      <div class="section-page-shell">
+        <div class="section-page-copy">
+          <div class="eyebrow">{page.eyebrow}</div>
+          <h1>{page.headline}</h1>
+          <p class="section-page-lead">{page.lead}</p>
+
+          <div class="section-page-actions">
+            <a class="button button-primary" href={page.mapHref} target="_blank" rel="noopener noreferrer">{page.mapLabel}</a>
+            <span class="section-page-updated">{page.updatedLabel}</span>
+          </div>
+        </div>
+
+        <aside class="section-page-aside">
+          <h2>{sectionLabel}</h2>
+          <ol>
+            {page.sections.map((section) => {
+              const id = section.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+              return <li><a href={`#${id}`}>{section.title}</a></li>;
+            })}
+          </ol>
+        </aside>
+      </div>
+
+      <div class="section-fact-grid">
+        {page.facts.map((fact) => (
+          <div class="section-fact-card">
+            <span>{fact.label}</span>
+            <strong>{fact.value}</strong>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-page-body">
+    <div class="site-shell section-content-grid">
+      <div class="section-articles">
+        {page.sections.map((section) => {
+          const id = section.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+          return (
+            <article id={id} class="section-article">
+              <h2>{section.title}</h2>
+              {section.body.map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
+              {section.bullets && (
+                <ul>
+                  {section.bullets.map((bullet) => (
+                    <li>{bullet}</li>
+                  ))}
+                </ul>
+              )}
+              {section.note && <p class="section-note">{section.note}</p>}
+            </article>
+          );
+        })}
+
+        {page.childLinks?.length ? (
+          <section class="section-link-block">
+            <div class="eyebrow">{childLabel}</div>
+            <div class="section-link-grid">
+              {page.childLinks.map((link) => (
+                <a class="section-link-card" href={link.href}>
+                  <h3>{link.title}</h3>
+                  <p>{link.summary}</p>
+                </a>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
+        {page.relatedLinks?.length ? (
+          <section class="section-link-block">
+            <div class="eyebrow">{relatedLabel}</div>
+            <div class="section-link-grid">
+              {page.relatedLinks.map((link) => (
+                <a class="section-link-card" href={link.href}>
+                  <h3>{link.title}</h3>
+                  <p>{link.summary}</p>
+                </a>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
+        {page.faq?.length ? (
+          <section class="section-link-block">
+            <div class="eyebrow">{faqLabel}</div>
+            <div class="faq">
+              {page.faq.map((item) => (
+                <details>
+                  <summary>{item.q}</summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        ) : null}
+      </div>
+
+      <aside class="section-sources">
+        <div class="eyebrow">{sourcesLabel}</div>
+        <div class="sources">
+          {page.sources.map((source) => (
+            <a class="source-link" href={source.href} target="_blank" rel="noopener noreferrer">{source.label} ↗</a>
+          ))}
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<style>
+  .section-page-main { padding-top: 74px; }
+  .section-page-hero { padding: clamp(3rem, 7vw, 5.5rem) 0 2rem; background: linear-gradient(180deg, rgba(109, 29, 45, .06), transparent 60%); }
+  .section-breadcrumb { display: flex; flex-wrap: wrap; gap: 10px; font-size: .82rem; color: #7b7168; margin-bottom: 1.4rem; }
+  .section-breadcrumb a { color: var(--wine); text-decoration: none; }
+  .section-breadcrumb a:hover { text-decoration: underline; }
+  .section-page-shell { display: grid; grid-template-columns: 1.25fr .75fr; gap: 24px; align-items: start; }
+  .section-page-copy h1 { font-size: clamp(2.7rem, 6vw, 5.3rem); line-height: .94; letter-spacing: -.05em; margin: .6rem 0 1rem; }
+  .section-page-lead { max-width: 760px; font-size: clamp(1.04rem, 1.8vw, 1.2rem); color: #574f48; }
+  .section-page-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 1.8rem; }
+  .section-page-updated { font-size: .82rem; color: #776d64; }
+  .section-page-aside { border: 1px solid var(--line); background: rgba(255, 253, 249, .82); padding: 24px; }
+  .section-page-aside h2 { margin: 0 0 .9rem; font-size: 1.2rem; }
+  .section-page-aside ol { margin: 0; padding-left: 1.25rem; display: grid; gap: .55rem; }
+  .section-page-aside a { color: var(--wine); text-decoration: none; }
+  .section-page-aside a:hover { text-decoration: underline; }
+  .section-fact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 2rem; }
+  .section-fact-card { background: var(--white); border: 1px solid var(--line); padding: 20px 22px; box-shadow: 0 10px 32px rgba(40, 29, 20, .04); }
+  .section-fact-card span { display: block; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: #7b7168; }
+  .section-fact-card strong { display: block; margin-top: .55rem; font-family: Georgia, serif; font-size: 1.18rem; color: var(--wine-dark); }
+  .section-page-body { padding: 1.5rem 0 5rem; }
+  .section-content-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 24px; align-items: start; }
+  .section-articles { display: grid; gap: 18px; }
+  .section-article { background: rgba(255, 253, 249, .76); border: 1px solid var(--line); padding: clamp(24px, 4vw, 38px); }
+  .section-article h2 { margin: 0 0 1rem; font-size: clamp(1.8rem, 3.2vw, 2.6rem); line-height: 1; }
+  .section-article p { margin: 0 0 1rem; color: #554e48; }
+  .section-article p:last-child { margin-bottom: 0; }
+  .section-article ul { margin: 0; padding-left: 1.25rem; color: #554e48; display: grid; gap: .55rem; }
+  .section-note { margin-top: 1rem; padding-left: 14px; border-left: 2px solid var(--gold); font-size: .88rem; color: #73695f; }
+  .section-link-block { background: rgba(255, 253, 249, .62); border: 1px solid var(--line); padding: clamp(24px, 4vw, 34px); }
+  .section-link-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 1rem; }
+  .section-link-card { display: block; text-decoration: none; background: var(--white); border: 1px solid var(--line); border-left: 4px solid var(--gold); padding: 20px 22px; box-shadow: 0 10px 32px rgba(40, 29, 20, .05); }
+  .section-link-card h3 { margin: 0 0 .5rem; color: var(--wine-dark); font-size: 1.22rem; }
+  .section-link-card p { margin: 0; color: #5a524c; font-size: .93rem; }
+  .section-link-card:hover h3 { color: var(--wine); }
+  .section-sources { position: sticky; top: 104px; border: 1px solid var(--line); background: rgba(255, 253, 249, .84); padding: 24px; }
+  .section-sources .sources { margin-top: 1rem; }
+
+  @media (max-width: 920px) {
+    .section-page-shell,
+    .section-content-grid { grid-template-columns: 1fr; }
+    .section-sources { position: static; }
+  }
+
+  @media (max-width: 720px) {
+    .section-fact-grid,
+    .section-link-grid { grid-template-columns: 1fr; }
+  }
+</style>

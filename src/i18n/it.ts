@@ -2,9 +2,9 @@ import type { LangPack } from './ui';
 
 export const it: LangPack = {
   content: {
-    metaTitle: "Piazza della Repubblica Firenze | Mappa e guida alla visita",
+    metaTitle: "Piazza della Repubblica Firenze: Mappa, Indicazioni e Cosa Vedere",
     metaDescription:
-      "Piazza della Repubblica a Firenze: mappa e indicazioni, Arcone e Colonna dell’Abbondanza, accesso alla piazza pubblica e consigli pratici per la visita.",
+      "Scopri Piazza della Repubblica a Firenze: mappa, indicazioni dalla stazione, caffè storici, monumenti e itinerari a piedi nel centro storico.",
     hero: {
       eyebrow: 'Firenze · Centro storico · Toscana',
       titleLine1: 'Piazza della',
@@ -193,7 +193,7 @@ export const it: LangPack = {
     servizi: {
       eyebrow: 'Servizi e comfort in zona',
       title: ['Servizi e comfort intorno', 'a Piazza della Repubblica.'],
-      lead: 'Questa guida è indipendente e non segnala nomi di attività commerciali: qui trovi i tipi di servizi disponibili in zona e cosa aspettarti, con un invito alla prudenza su orari, disponibilità e tariffe, sempre da verificare sul posto.',
+      lead: 'Questa guida è indipendente: in homepage riassume i servizi utili, mentre le pagine dedicate citano alcune attività nominate solo per orientare il visitatore, senza sponsorizzazioni né raccomandazioni commerciali. Orari, disponibilità e tariffe vanno sempre verificati direttamente.',
       note: "Sono verifiche da fare prima di affidarsi a un servizio, non un inventario di strutture verificate.",
       items: [
         {
@@ -209,7 +209,7 @@ export const it: LangPack = {
         {
           tag: 'Tipi di attività',
           title: 'Ristorazione',
-          text: 'Nella zona sono presenti bar, ristoranti, trattorie, pizzerie e locali per ogni fascia di prezzo. Questa guida non consiglia nomi: scegli liberamente tra i tipi di attività che preferisci.'
+          text: 'Nella zona sono presenti bar, ristoranti, trattorie, pizzerie e locali per ogni fascia di prezzo. Le pagine dedicate confrontano alcuni nomi noti in modo neutrale, ma la scelta finale va sempre verificata direttamente.'
         },
         {
           tag: 'Tipi di struttura',
@@ -324,7 +324,7 @@ export const it: LangPack = {
     sapori: {
       eyebrow: 'Sapori nei dintorni',
       title: ['Sapori nei dintorni di', 'Piazza della Repubblica.'],
-      lead: 'Questa guida non seleziona attività commerciali. Per orientarti nella cucina fiorentina, ecco alcune preparazioni tradizionali da riconoscere nei menu e nei mercati del centro.',
+      lead: 'Questa guida non vende né prenota servizi. Nelle pagine dedicate trovi confronti neutrali tra caffè storici e soste vicine; qui restano invece alcuni riferimenti utili alla cucina fiorentina da riconoscere nei menu e nei mercati del centro.',
       items: [
         {
           tag: 'Tradizione da strada',
@@ -451,7 +451,7 @@ export const it: LangPack = {
       creditsHtml:
         "<strong>Fotografie.</strong> Fotografie storiche ospitate localmente. Autore, fonte, data, licenza e nota su ridimensionamento/ritaglio sono collegati accanto a ogni immagine. Le immagini non attestano aperture attuali o funzionamento della giostra.",
       ratingNoteHtml:
-        "<strong>Scheda verificata il 23 ottobre 2026.</strong> Google Maps indicava 4,6/5 su 28.008 recensioni. Sono valori di terzi variabili, non recensioni raccolte da questa guida. L’accesso generale alla piazza pubblica è gratuito; tour, caffè, giostra e musei sono separati. Non era mostrato un orario di apertura."
+        "<strong>Scheda verificata il 2 novembre 2026.</strong> Google Maps indicava 4,6/5 su 28.056 recensioni. Sono valori di terzi variabili, non recensioni raccolte da questa guida. L’accesso generale alla piazza pubblica è gratuito; tour, caffè, giostra e musei sono separati. Non era mostrato un orario di apertura."
     }
   },
   ui: {
@@ -466,7 +466,7 @@ export const it: LangPack = {
       'Diritti delle immagini: i diritti e il copyright delle fotografie mostrate appartengono ai rispettivi fotografi e autori. Le copie incluse nel progetto sono utilizzate secondo le licenze indicate nei crediti.'
     ],
     footerDisclaimer:
-      '<strong>Sito non ufficiale.</strong> Verificare sempre sui canali istituzionali eventuali variazioni a mobilità, accessi, eventi e servizi.',
+      '<strong>Sito indipendente e non ufficiale.</strong> Le attività eventualmente citate sono scelte per posizione, contesto storico o utilità al visitatore e non implicano sponsorizzazioni; verificare sempre sui canali istituzionali eventuali variazioni a mobilità, accessi, eventi e servizi.',
     footerBottomLeft:
       '© 2026 Guida indipendente a Piazza della Repubblica, Firenze. Tutti i diritti riservati sui contenuti originali.',
     footerBottomRight: 'Centro storico · Firenze · Toscana · Italia',

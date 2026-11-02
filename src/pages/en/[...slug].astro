@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionPage from '../../components/SectionPage.astro';
+import { getSectionPage, sectionSlugs } from '../../lib/section-pages';
+
+export function getStaticPaths() {
+  return sectionSlugs.map((slug) => ({
+    params: { slug: slug.split('/') },
+    props: { slug }
+  }));
+}
+
+const { slug } = Astro.props;
+const page = getSectionPage('en', slug);
+
+if (!page) {
+  throw new Error(`Unknown section page: ${slug}`);
+}
+---
+
+<BaseLayout lang="en" title={page.title} description={page.description}>
+  <SectionPage lang="en" page={page} />
+</BaseLayout>
