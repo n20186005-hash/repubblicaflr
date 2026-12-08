@@ -3,9 +3,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionPage from '../components/SectionPage.astro';
 import { getSectionPage, sectionSlugs } from '../lib/section-pages';
 
+export const prerender = true;
+
 export function getStaticPaths() {
   return sectionSlugs.map((slug) => ({
-    params: { slug: slug.split('/') },
+    params: { slug },
     props: { slug }
   }));
 }
@@ -18,6 +20,6 @@ if (!page) {
 }
 ---
 
-<BaseLayout lang="it" title={page.title} description={page.description}>
+<BaseLayout lang="it" title={page.title} description={page.description} image={page.image?.src} imageAlt={page.image?.alt}>
   <SectionPage lang="it" page={page} />
 </BaseLayout>

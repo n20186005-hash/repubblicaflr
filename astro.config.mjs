@@ -9,7 +9,7 @@ const site = 'https://repubblicaflr.com';
 export default defineConfig({
   site,
   output: 'server',
-  adapter: cloudflare({ configPath: './wrangler.jsonc', imageService: 'compile', session: false }),
+  adapter: cloudflare({ configPath: './wrangler.jsonc', imageService: 'compile', session: false, prerenderEnvironment: 'node' }),
   trailingSlash: 'always',
   i18n: {
     defaultLocale: 'it',

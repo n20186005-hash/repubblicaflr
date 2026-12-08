@@ -1,3 +1,4 @@
+import { enrichNearbyPage, getNearbyPage, nearbySlugs } from './nearby';
 import type { Lang } from '../i18n/ui';
 
 export interface SectionLink {
@@ -10,6 +11,9 @@ export interface SectionBlock {
   title: string;
   body: string[];
   bullets?: string[];
+  steps?: string[];
+  table?: { label: string; value: string }[];
+  links?: { label: string; href: string }[];
   note?: string;
 }
 
@@ -28,6 +32,8 @@ export interface SectionPageData {
   updatedLabel: string;
   mapLabel: string;
   mapHref: string;
+  attractionName?: string;
+  image?: { src: string; alt: string; source: string };
   breadcrumbs: { label: string; href: string }[];
   facts: { label: string; value: string }[];
   sections: SectionBlock[];
@@ -4573,11 +4579,12 @@ const enPages: Record<string, SectionPageData> = {
   }
 };
 
-export const sectionSlugs = Object.keys(itPages);
+export const sectionSlugs = [...Object.keys(itPages), ...nearbySlugs];
 
 export function getSectionPage(lang: Lang, slug: string): SectionPageData | undefined {
   const dictionary = lang === 'it' ? itPages : enPages;
-  return dictionary[slug];
+  const existing = dictionary[slug];
+  return existing ? enrichNearbyPage(lang, existing) : getNearbyPage(lang, slug);
 }
 
 export function listSectionPaths(lang: Lang): string[] {

@@ -54,9 +54,10 @@ const pageSchema = {
   },
   about: {
     '@type': 'TouristAttraction',
-    name: siteConfig.name,
-    url: siteConfig.baseUrl,
-    sameAs: [siteConfig.mapsUrl]
+    name: page.attractionName ?? siteConfig.name,
+    url: page.attractionName ? pageUrl.href : siteConfig.baseUrl,
+    sameAs: [page.attractionName ? page.mapHref : siteConfig.mapsUrl],
+    ...(page.image && { image: new URL(page.image.src, pageUrl).href })
   },
   breadcrumb: {
     '@id': `${pageUrl.href}#breadcrumb`
@@ -70,7 +71,7 @@ const faqLabel = lang === 'it' ? 'Domande frequenti' : 'Frequently asked questio
 const sourcesLabel = lang === 'it' ? 'Fonti utili' : 'Useful sources';
 ---
 
-<Fragment slot="head">
+<Fragment>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(pageSchema)}></script>
   <script is:inline type="application/ld+json" set:html={JSON.stringify({ ...breadcrumbSchema, '@id': `${pageUrl.href}#breadcrumb` })}></script>
   {faqSchema && <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>}
@@ -79,7 +80,7 @@ const sourcesLabel = lang === 'it' ? 'Fonti utili' : 'Useful sources';
 <main class="section-page-main">
   <section class="section-page-hero">
     <div class="site-shell">
-      <nav class="section-breadcrumb" aria-label="Breadcrumb">
+      <nav class="section-breadcrumb" aria-label={lang === "it" ? "Percorso di navigazione" : "Breadcrumb"}>
         {page.breadcrumbs.map((item, index) => (
           <Fragment>
             <a href={item.href}>{item.label}</a>
@@ -97,10 +98,17 @@ const sourcesLabel = lang === 'it' ? 'Fonti utili' : 'Useful sources';
           <div class="section-page-actions">
             <a class="button button-primary" href={page.mapHref} target="_blank" rel="noopener noreferrer">{page.mapLabel}</a>
             <span class="section-page-updated">{page.updatedLabel}</span>
+            {page.attractionName && <a href={page.mapHref} target="_blank" rel="noopener noreferrer">{lang === 'it' ? 'Recensioni e valutazioni' : 'Reviews and ratings'}</a>}
           </div>
         </div>
 
         <aside class="section-page-aside">
+          {page.image && (
+            <figure class="section-photo">
+              <img src={page.image.src} alt={page.image.alt} decoding="async" />
+              <figcaption><a href={page.image.source} target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption>
+            </figure>
+          )}
           <h2>{sectionLabel}</h2>
           <ol>
             {page.sections.map((section) => {
@@ -133,6 +141,13 @@ const sourcesLabel = lang === 'it' ? 'Fonti utili' : 'Useful sources';
               {section.body.map((paragraph) => (
                 <p>{paragraph}</p>
               ))}
+              {section.table?.length && (
+                <table class="section-info">
+                  <tbody>
+                    {section.table.map(({ label, value }) => <tr><th scope="row">{label}</th><td>{value}</td></tr>)}
+                  </tbody>
+                </table>
+              )}
               {section.bullets && (
                 <ul>
                   {section.bullets.map((bullet) => (
@@ -140,6 +155,8 @@ const sourcesLabel = lang === 'it' ? 'Fonti utili' : 'Useful sources';
                   ))}
                 </ul>
               )}
+              {section.steps?.length ? <ol>{section.steps.map((step) => <li>{step}</li>)}</ol> : null}
+              {section.links?.length ? <ul>{section.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}</ul> : null}
               {section.note && <p class="section-note">{section.note}</p>}
             </article>
           );
@@ -201,6 +218,12 @@ const sourcesLabel = lang === 'it' ? 'Fonti utili' : 'Useful sources';
 </main>
 
 <style>
+  .section-photo { margin: 0 0 1rem; }
+  .section-photo img { width: 100%; max-height: 24rem; object-fit: contain; }
+  .section-photo figcaption { font-size: .8rem; }
+  .section-info { border-collapse: collapse; width: 100%; }
+  .section-info th, .section-info td { border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; padding: .65rem .6rem; overflow-wrap: anywhere; }
+  .section-info th { width: 38%; color: var(--wine); }
   .section-page-main { padding-top: 74px; }
   .section-page-hero { padding: clamp(3rem, 7vw, 5.5rem) 0 2rem; background: linear-gradient(180deg, rgba(109, 29, 45, .06), transparent 60%); }
   .section-breadcrumb { display: flex; flex-wrap: wrap; gap: 10px; font-size: .82rem; color: #7b7168; margin-bottom: 1.4rem; }

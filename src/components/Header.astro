@@ -29,7 +29,7 @@ const anchors = {
     <a class="brand" href={langPath(lang, '/')} aria-label={`${siteConfig.name} · ${siteConfig.city}`}>
       <Logo />
     </a>
-    <nav class="nav" aria-label="Navigazione principale">
+    <nav class="nav" aria-label={lang === "it" ? "Navigazione principale" : "Main navigation"}>
       <a href={`${langPath(lang, '/')}${anchors.storia}`}>{nav.storia}</a>
       <a href={`${langPath(lang, '/')}${anchors.distinzione}`}>{nav.distinzione}</a>
       <a href={`${langPath(lang, '/')}${anchors.visita}`}>{nav.visita}</a>

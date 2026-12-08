@@ -1,0 +1,154 @@
+{
+  "uffizi": [
+    "https://it.wikipedia.org/wiki/Galleria_degli_Uffizi",
+    "https://commons.wikimedia.org/wiki/File:Florence,_Italy_-_panoramio_(125).jpg"
+  ],
+  "palazzo-vecchio": [
+    "https://en.wikipedia.org/wiki/Palazzo_Vecchio",
+    "https://commons.wikimedia.org/wiki/File:Piazza_della_signoria,_palazzo_vecchio,_veduta_01.jpg"
+  ],
+  "bargello": [
+    "https://en.wikipedia.org/wiki/Bargello",
+    "https://commons.wikimedia.org/wiki/File:Florence,_Bargello,_Sala_di_Donatello_(detail).jpg"
+  ],
+  "santa-croce": [
+    "https://it.wikipedia.org/wiki/Basilica_di_Santa_Croce",
+    "https://commons.wikimedia.org/wiki/File:Bas%C3%ADlica_de_la_Santa_Cruz,_Florencia,_Italia,_2022-09-18,_DD_95.jpg"
+  ],
+  "santa-maria-novella": [
+    "https://en.wikipedia.org/wiki/Santa_Maria_Novella",
+    "https://commons.wikimedia.org/wiki/File:Florence,_Santa_Maria_Novella,_facade.jpg"
+  ],
+  "san-lorenzo": [
+    "https://en.wikipedia.org/wiki/San_Lorenzo,_Florence",
+    "https://commons.wikimedia.org/wiki/File:Firenze_Basilica_di_San_Lorenzo_Esterno_Lato_Nord_1.jpg"
+  ],
+  "accademia": [
+    "https://en.wikipedia.org/wiki/Galleria_dell%27Accademia",
+    "https://commons.wikimedia.org/wiki/File:David_at_the_Galleria_dell%27Accademia_(61351).jpg"
+  ],
+  "san-marco": [
+    "https://en.wikipedia.org/wiki/San_Marco,_Florence",
+    "https://commons.wikimedia.org/wiki/File:Firenze,_san_marco,_facciata_02.jpg"
+  ],
+  "palazzo-medici-riccardi": [
+    "https://it.wikipedia.org/wiki/Palazzo_Medici_Riccardi",
+    "https://commons.wikimedia.org/wiki/File:Palazzo_Medici_in_Florence_Sep_2017.jpg"
+  ],
+  "mercato-centrale": [
+    "https://it.wikipedia.org/wiki/Mercato_Centrale_(Firenze)",
+    "https://commons.wikimedia.org/wiki/File:Mercato_centrale_di_san_lorenzo_02.jpg"
+  ],
+  "sant-ambrogio": [
+    "https://it.wikipedia.org/wiki/Mercato_di_Sant%27Ambrogio",
+    "https://commons.wikimedia.org/wiki/File:Mercato_di_sant%27ambrogio.JPG"
+  ],
+  "ospedale-innocenti": [
+    "https://it.wikipedia.org/wiki/Spedale_degli_Innocenti",
+    "https://commons.wikimedia.org/wiki/File:Spedale_innocenti%2C_veduta_02.JPG"
+  ],
+  "santissima-annunziata": [
+    "https://en.wikipedia.org/wiki/Santissima_Annunziata,_Florence",
+    "https://commons.wikimedia.org/wiki/File:Santissima_Annunziata_2013-09-17.jpg"
+  ],
+  "palazzo-pitti": [
+    "https://en.wikipedia.org/wiki/Palazzo_Pitti",
+    "https://commons.wikimedia.org/wiki/File:Palazzo_Pitti_nel_tardo_pomeriggio.jpg"
+  ],
+  "boboli": [
+    "https://it.wikipedia.org/wiki/Giardino_di_Boboli",
+    "https://commons.wikimedia.org/wiki/File:Jard%C3%ADn_de_B%C3%B3boli,_Florencia,_Italia,_2022-09-19,_DD_26.jpg"
+  ],
+  "santo-spirito": [
+    "https://it.wikipedia.org/wiki/Basilica_di_Santo_Spirito",
+    "https://commons.wikimedia.org/wiki/File:Chiesa_Santo_Spirito,_Firenze.jpg"
+  ],
+  "santa-maria-del-carmine": [
+    "https://it.wikipedia.org/wiki/Basilica_di_Santa_Maria_del_Carmine_(Firenze)",
+    "https://commons.wikimedia.org/wiki/File:Piazza_del_Carmine,_veduta_sulla_chiesa_del_carmine.jpg"
+  ],
+  "san-miniato": [
+    "https://it.wikipedia.org/wiki/Abbazia_di_San_Miniato_al_Monte",
+    "https://commons.wikimedia.org/wiki/File:Fate_la_carit%C3%A0%21_Alla_Basilica_di_San_Miniato_al_Monte_-_Firenze.jpg"
+  ],
+  "piazzale-michelangelo": [
+    "https://it.wikipedia.org/wiki/Piazzale_Michelangelo",
+    "https://commons.wikimedia.org/wiki/File:Blick_auf_und_vom_Piazzale_Michelangelo_(LM28908).jpg"
+  ],
+  "bardini": [
+    "https://it.wikipedia.org/wiki/Giardino_Bardini",
+    "https://commons.wikimedia.org/wiki/File:Giardino_bardini,_terrazze_della_scalinata_principale,_05.jpg"
+  ],
+  "giardino-rose": [
+    "https://it.wikipedia.org/wiki/Giardino_delle_Rose",
+    "https://commons.wikimedia.org/wiki/File:Girdino_delle_rose_5.JPG"
+  ],
+  "ponte-santa-trinita": [
+    "https://it.wikipedia.org/wiki/Ponte_Santa_Trinita",
+    "https://commons.wikimedia.org/wiki/File:Ponte_Santa_Trinita_seen_from_Ponte_Vecchio.jpg"
+  ],
+  "ognissanti": [
+    "https://it.wikipedia.org/wiki/Chiesa_di_Ognissanti_(Firenze)",
+    "https://commons.wikimedia.org/wiki/File:Chiesa_di_ognissanti%2C_facciata.JPG"
+  ],
+  "palazzo-rucellai": [
+    "https://it.wikipedia.org/wiki/Palazzo_Rucellai",
+    "https://commons.wikimedia.org/wiki/File:Via_della_Vigna_Nuova_18,_palazzo_rucellai,_02,0.jpg"
+  ],
+  "santa-trinita": [
+    "https://it.wikipedia.org/wiki/Basilica_di_Santa_Trinita",
+    "https://commons.wikimedia.org/wiki/File:Basilica_di_Santa_Trinita%2C_Florence.jpg"
+  ],
+  "badia-fiorentina": [
+    "https://en.wikipedia.org/wiki/Badia_Fiorentina",
+    "https://commons.wikimedia.org/wiki/File:Badia_Fiorentina_ingresso.JPG"
+  ],
+  "casa-buonarroti": [
+    "https://it.wikipedia.org/wiki/Casa_Buonarroti",
+    "https://commons.wikimedia.org/wiki/File:3035_-_Firenze_-_Busto_sopra_l%27ingresso_di_Casa_Buonarroti_-_Foto_Giovanni_Dall%27Orto,_28-Oct-2007.jpg"
+  ],
+  "museo-galileo": [
+    "https://it.wikipedia.org/wiki/Museo_Galileo",
+    "https://commons.wikimedia.org/wiki/File:Museo_Galileo_palazzo.jpg"
+  ],
+  "museo-novecento": [
+    "https://it.wikipedia.org/wiki/Museo_Novecento",
+    "https://commons.wikimedia.org/wiki/File:Museo_Novecento_.jpg"
+  ],
+  "specola": [
+    "https://en.wikipedia.org/wiki/La_Specola",
+    "https://commons.wikimedia.org/wiki/File:Zoologia_La_Specola_-_wax_anatomical_models.JPG"
+  ],
+  "biblioteca-laurenziana": [
+    "https://en.wikipedia.org/wiki/Laurentian_Library",
+    "https://commons.wikimedia.org/wiki/File:Medicibib.jpg"
+  ],
+  "duomo": [
+    "https://en.wikipedia.org/wiki/Florence_Cathedral",
+    "https://commons.wikimedia.org/wiki/File:Cattedrale_di_Santa_Maria_del_Fiore_%E2%80%93_Il_Duomo_di_Firenze.jpg"
+  ],
+  "ponte-vecchio": [
+    "https://en.wikipedia.org/wiki/Ponte_Vecchio",
+    "https://commons.wikimedia.org/wiki/File:Ponte_Vecchio_from_Ponte_alle_Grazie.jpg"
+  ],
+  "vie-shopping-storiche": [
+    "https://it.wikipedia.org/wiki/Via_de%27_Tornabuoni",
+    "https://commons.wikimedia.org/wiki/File:Via_de%27Tornabuoni%2C_Florence_%2826348216970%29.jpg"
+  ],
+  "orsanmichele": [
+    "https://en.wikipedia.org/wiki/Orsanmichele",
+    "https://commons.wikimedia.org/wiki/File:Exterior_of_Orsanmichele-Florence.jpg"
+  ],
+  "piazza-della-signoria": [
+    "https://en.wikipedia.org/wiki/Piazza_della_Signoria",
+    "https://commons.wikimedia.org/wiki/File:Piazza_Signoria_-_Firenze.jpg"
+  ],
+  "palazzo-strozzi": [
+    "https://en.wikipedia.org/wiki/Palazzo_Strozzi",
+    "https://commons.wikimedia.org/wiki/File:Palazzo_Strozzi%2C_Firenze.jpg"
+  ],
+  "mercato-del-porcellino": [
+    "https://en.wikipedia.org/wiki/Loggia_del_Mercato_Nuovo",
+    "https://commons.wikimedia.org/wiki/File:Loggia_del_mercato_nuovo_con_porcelino_nella_sua_nuova_collocazione%2C_1928-1929_circa.jpg"
+  ]
+}
