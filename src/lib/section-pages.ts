@@ -1,3 +1,4 @@
+import type { getNearbyRating } from './nearby-ratings';
 import { enrichNearbyPage, getNearbyPage, nearbySlugs } from './nearby';
 import type { Lang } from '../i18n/ui';
 
@@ -33,6 +34,7 @@ export interface SectionPageData {
   mapLabel: string;
   mapHref: string;
   attractionName?: string;
+  rating?: ReturnType<typeof getNearbyRating>;
   image?: { src: string; alt: string; source: string };
   breadcrumbs: { label: string; href: string }[];
   facts: { label: string; value: string }[];

@@ -3,6 +3,7 @@ import type { SectionPageData } from './section-pages';
 import { nearbyRows } from './nearby-places';
 import media from './nearby-media.json';
 import { nearbyAdmission } from './nearby-admission';
+import { getNearbyRating } from './nearby-ratings';
 import { getNearbyEditorial } from './nearby-editorial';
 
 const operators: Record<string, [string, string]> = {
@@ -110,8 +111,11 @@ export function getNearbyPage(lang: Lang, slug: string): SectionPageData | undef
   const { history, photo: photoPosition, advice } = getNearbyEditorial(id, lang);
   const operator = operators[id] ?? operators[operatorKey];
   const [article, photo] = media[id as keyof typeof media];
-  const query = destination(nameIt, entry);
-  const mapHref = mapFor(query);
+  const rating = getNearbyRating(lang, id);
+  const mapName = id === 'santa-maria-del-carmine' ? 'Cappella Brancacci'
+    : id === 'santa-maria-novella' ? 'Basilica di Santa Maria Novella' : nameIt;
+  const query = destination(mapName, entry);
+  const mapHref = rating?.mapHref ?? mapFor(query);
   const outdoor = ['public', 'exterior'].includes(operatorKey);
   const market = ['central', 'markets'].includes(operatorKey);
   const church = ['church', 'sanminiato', 'santospirito'].includes(operatorKey);
@@ -193,6 +197,7 @@ export function getNearbyPage(lang: Lang, slug: string): SectionPageData | undef
     mapHref,
     mapLabel: italian ? 'Apri la mappa del luogo' : 'Open this location on the map',
     attractionName: name,
+    rating,
     image: photo ? { src: `/images/dintorni/${id}.jpg`, alt: `${name}, ${city}`, source: photo } : undefined,
     breadcrumbs: [
       { label: italian ? 'Pagina iniziale' : 'Home', href: italian ? '/' : '/en/' },
@@ -283,7 +288,8 @@ export function enrichNearbyPage(lang: Lang, page: SectionPageData): SectionPage
   const [name, entry, operatorKey] = place;
   const [operator, official] = operators[operatorKey];
   const query = destination(name, entry);
-  const mapHref = mapFor(query);
+  const rating = getNearbyRating(lang, id);
+  const mapHref = rating?.mapHref ?? mapFor(query);
   const admission = nearbyAdmission(id, italian);
   const open = ['piazza-della-signoria', 'ponte-vecchio'].includes(id);
   const hours = admission?.hours ?? (open
@@ -304,6 +310,7 @@ export function enrichNearbyPage(lang: Lang, page: SectionPageData): SectionPage
     mapHref,
     mapLabel: italian ? 'Apri la mappa del luogo' : 'Open this location on the map',
     attractionName: name,
+    rating,
     image,
     updatedLabel: hours ?? page.updatedLabel,
     facts,
